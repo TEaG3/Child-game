@@ -1,13 +1,14 @@
 {
-  "version": "1.2.6",
-  "releaseDate": "2026-11-18",
+  "version": "1.2.7",
+  "releaseDate": "2026-12-03",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v46",
+  "cacheVersion": "little-muslim-v47",
   "features": [
-    "Mascot interaction CSS correction",
-    "Education script changes trigger Android builds",
-    "Offline cache and version metadata synchronized",
-    "Android debug build plus optional signed release APK"
+    "Qiraati Arabic letter lessons and interactive picture-word games",
+    "Short vowels, long vowels and syllable-ordering activities",
+    "Qiraati stars synchronized with the platform learning score",
+    "Offline service-worker cache includes qiraati.html",
+    "Android Capacitor 9 build runs on Node.js 24"
   ]
 }
