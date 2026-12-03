@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'letters/**'
       - 'games.html'
+      - 'qiraati.html'
       - 'education-enhancements.js'
       - 'progress.js'
       - 'voice-preferences.js'
@@ -46,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -59,12 +60,13 @@ jobs:
       - name: Prepare offline web bundle
         run: |
           mkdir -p android-web
-          cp index.html games.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
+          cp index.html games.html qiraati.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
           cp -R letters android-web/
           mkdir -p android-web/assets/audio
           cp assets/audio/*.ogg assets/audio/LICENSE-KENNEY-CC0.txt android-web/assets/audio/
           cp -R assets/audio/letters android-web/assets/audio/
           test -s android-web/cat.png
+          test -s android-web/qiraati.html
           test -s android-web/version.json
           test -s android-web/letters/index.html
           test -s android-web/letters/script.js
@@ -79,14 +81,15 @@ jobs:
           node --check android-web/game-audio.js
           python - <<'PY'
           import re, subprocess
-          html = open("android-web/index.html", encoding="utf-8").read()
-          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
-          for number, source in enumerate(scripts, 1):
-              if source.strip():
-                  result = subprocess.run(["node", "--check"], input=source, text=True, capture_output=True)
-                  if result.returncode:
-                      raise SystemExit("Inline script %s failed syntax check:\n%s" % (number, result.stderr))
-          print("All inline JavaScript blocks passed syntax checks.")
+          for page in ("android-web/index.html", "android-web/qiraati.html"):
+              html = open(page, encoding="utf-8").read()
+              scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
+              for number, source in enumerate(scripts, 1):
+                  if source.strip():
+                      result = subprocess.run(["node", "--check"], input=source, text=True, capture_output=True)
+                      if result.returncode:
+                          raise SystemExit("%s inline script %s failed syntax check:\n%s" % (page, number, result.stderr))
+          print("All inline JavaScript blocks in index.html and qiraati.html passed syntax checks.")
           PY
       - name: Generate Android project
         run: npx cap add android
