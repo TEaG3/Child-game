@@ -1,14 +1,14 @@
 {
-  "version": "1.2.7",
+  "version": "1.2.8",
   "releaseDate": "2026-12-03",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v47",
+  "cacheVersion": "little-muslim-v48",
   "features": [
-    "Qiraati Arabic letter lessons and interactive picture-word games",
-    "Short vowels, long vowels and syllable-ordering activities",
+    "Qiraati lessons follow the first-grade book order: six units and their letters",
+    "Teacher/child narrator toggle (teacher voice or child voice) for lessons and games",
+    "Dialogue lesson: teacher asks, child answers, each with its own voice",
     "Qiraati stars synchronized with the platform learning score",
-    "Offline service-worker cache includes qiraati.html",
-    "Android Capacitor 9 build runs on Node.js 24"
+    "Offline service-worker cache includes curriculum.js and voice-role.js"
   ]
 }

@@ -5,31 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قراءتي الجديدة – لعبة الحروف</title>
 <style>
-:root{--bg:#fff7e0;--card:#ffffff;--ink:#2b2350;--pri:#ff7a1a;--sec:#2bb3a3;--ok:#3cc45a;--bad:#ff5b5b;--sh:rgba(43,35,80,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff7e0;--card:#ffffff;--ink:#2b2350;--pri:#ff7a1a;--pri-d:#c85a05;--sec:#2bb3a3;--sec-d:#1b8579;--ok:#3cc45a;--bad:#ff5b5b;--sh:rgba(43,35,80,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a3a;--card:#2c2860;--ink:#fff4d6;--sh:rgba(0,0,0,.4)}}
 :root[data-theme="dark"]{--bg:#1d1a3a;--card:#2c2860;--ink:#fff4d6;--sh:rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Cairo','Tahoma',sans-serif;font-weight:600;text-align:center;overflow-x:hidden}
-#app{max-width:760px;margin:auto;padding:14px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#app{max-width:760px;margin:auto;padding:14px 16px}
+:focus-visible{outline:4px solid var(--sec);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 h1{font-size:1.5rem;margin:0;color:var(--pri)}
 .pill{background:var(--card);border-radius:30px;padding:6px 14px;box-shadow:0 3px 0 var(--sh)}
 .owl{font-size:3.2rem;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;margin-top:10px}
-.tile{background:var(--card);border:0;border-radius:20px;padding:8px 4px;box-shadow:0 5px 0 var(--sh);cursor:pointer;color:var(--ink);font-family:inherit}
+.tile{background:var(--card);border:0;border-radius:20px;padding:8px 4px;box-shadow:0 5px 0 var(--sh);cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
 .tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
 .tile b{display:block;font-size:2.4rem;line-height:1.2;color:var(--pri)}
 .tile small{font-size:.9rem;letter-spacing:2px}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:1.2rem;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #c85a05;margin:6px}
-.btn.alt{background:var(--sec);box-shadow:0 5px 0 #1b8579}
+.unit{background:var(--card);border-radius:26px;padding:12px;margin:14px 0;box-shadow:0 6px 0 var(--sh)}
+.unit h2{margin:0 0 4px;font-size:1.25rem;color:var(--sec-d)}
+.unit .meta{font-size:.9rem;opacity:.8;margin-bottom:6px}
+.unit .bar{margin:6px 0 2px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:1.2rem;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--pri-d);margin:6px;transition:transform .1s}
+.btn.alt{background:var(--sec);box-shadow:0 5px 0 var(--sec-d)}
+.btn.sm{padding:8px 16px;font-size:1rem;margin:0}
 .btn:active{transform:translateY(3px)}
 .big{font-size:min(34vw,9rem);line-height:1.1;color:var(--pri);margin:0;font-weight:800}
+.letter3d{width:min(46vw,190px);height:min(46vw,190px);margin:4px auto 10px;border-radius:44px;background:linear-gradient(145deg,var(--card),var(--bg));display:flex;align-items:center;justify-content:center;font-size:min(30vw,7.5rem);line-height:1;color:var(--pri);font-weight:800;box-shadow:inset -10px -12px 0 rgba(0,0,0,.07),inset 8px 8px 16px rgba(255,255,255,.7),0 12px 0 var(--pri-d),0 18px 26px var(--sh);transform:perspective(700px) rotateX(8deg);transition:transform .3s;cursor:pointer;border:0;font-family:inherit}
+.letter3d:hover{transform:perspective(700px) rotateX(0) translateY(-4px)}
+.letter3d:active{transform:perspective(700px) rotateX(0) translateY(6px);box-shadow:0 4px 0 var(--pri-d),0 8px 14px var(--sh)}
 .forms{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .forms span{background:var(--card);border-radius:14px;padding:4px 16px;font-size:2rem;box-shadow:0 3px 0 var(--sh)}
 .words{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.wc{background:var(--card);border:0;border-radius:22px;padding:12px 16px;min-width:105px;box-shadow:0 5px 0 var(--sh);cursor:pointer;font-family:inherit;color:var(--ink);font-size:1.4rem;font-weight:800}
+.wc{background:var(--card);border:0;border-radius:22px;padding:12px 16px;min-width:105px;box-shadow:0 5px 0 var(--sh);cursor:pointer;font-family:inherit;color:var(--ink);font-size:1.4rem;font-weight:800;transition:transform .12s}
+.wc:hover{transform:translateY(-2px)}
 .wc i{display:block;font-style:normal;font-size:3.4rem}
 .wc em{font-style:normal;color:var(--pri)}
 .opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -42,150 +53,203 @@ h1{font-size:1.5rem;margin:0;color:var(--pri)}
 .bar div{height:100%;background:var(--sec);transition:width .4s}
 .q{font-size:1.4rem;margin:8px 0}
 .stars{font-size:3rem;letter-spacing:6px}
+.chat{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:12px auto}
+.bub{margin:0;padding:10px 16px;border-radius:20px;background:var(--card);box-shadow:0 3px 0 var(--sh);font-size:1.2rem;transition:background .2s}
+.bub.t{border-inline-start:6px solid var(--sec)}
+.bub.c{border-inline-start:6px solid var(--pri);align-self:flex-end}
+.bub.now{background:var(--ok);color:#fff}
 .fall{position:fixed;top:-40px;font-size:2rem;animation:fl 2.6s linear forwards;pointer-events:none}
 @keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="curriculum.js"></script>
+<script src="voice-role.js"></script>
 <script>
-const D={
-'ب':[['بَقَرَة','🐄'],['بَطَّة','🦆'],['بَاب','🚪']],
-'م':[['مَوْز','🍌'],['مَطَر','🌧️'],['مِفْتَاح','🔑']],
-'د':[['دَجَاجَة','🐔'],['دُبّ','🐻'],['دَرَّاجَة','🚲']],
-'ف':[['فِيل','🐘'],['فَرَاشَة','🦋'],['فَرَاوْلَة','🍓']],
-'ر':[['رَجُل','👨'],['رِيشَة','🪶'],['رَادْيُو','📻']],
-'س':[['سَمَكَة','🐟'],['سَاعَة','⏰'],['سَيَّارَة','🚗']],
-'ن':[['نَحْلَة','🐝'],['نَجْمَة','⭐'],['نَمِر','🐅']],
-'ت':[['تُفَّاح','🍎'],['تِلْفَاز','📺'],['تِمْسَاح','🐊']],
-'و':[['وَرْدَة','🌹'],['وَلَد','👦'],['وَرَقَة','🍃']],
-'ي':[['يَد','✋'],['يَمَامَة','🕊️'],['يَخْت','⛵']],
-'ق':[['قِطَّة','🐱'],['قَمَر','🌙'],['قَلَم','✏️']],
-'ل':[['لَيْمُون','🍋'],['لَبَن','🥛'],['لُعْبَة','🧸']],
-'ط':[['طَائِرَة','✈️'],['طَبْل','🥁'],['طَاوُوس','🦚']],
-'ع':[['عَيْن','👁️'],['عُصْفُور','🐦'],['عِنَب','🍇']],
-'ح':[['حِصَان','🐴'],['حَقِيبَة','🎒'],['حُوت','🐋']],
-'ش':[['شَجَرَة','🌳'],['شَمْس','☀️'],['شُبَّاك','🪟']],
-'ز':[['زَرَافَة','🦒'],['زَهْرَة','🌸'],['زَيْتُون','🫒']],
-'ج':[['جَمَل','🐪'],['جَزَرَة','🥕'],['جَرَس','🔔']],
-'ص':[['صَابُون','🧼'],['صَقْر','🦅'],['صُورَة','🖼️']],
-'أ':[['أَسَد','🦁'],['أَرْنَب','🐰'],['أُذُن','👂']],
-'ض':[['ضِفْدَع','🐸'],['ضَوْء','💡'],['ضِرْس','🦷']],
-'خ':[['خَرُوف','🐑'],['خُبْز','🍞'],['خَيْمَة','⛺']],
-'ث':[['ثَعْلَب','🦊'],['ثَلْج','❄️'],['ثُعْبَان','🐍']],
-'ك':[['كِتَاب','📖'],['كُرَة','⚽'],['كَلْب','🐶']],
-'غ':[['غَيْمَة','☁️'],['غَزَال','🦌'],['غُرْفَة','🛏️']],
-'ه':[['هَاتِف','📱'],['هَدِيَّة','🎁'],['هِلَال','🌛']],
-'ذ':[['ذُرَة','🌽'],['ذِئْب','🐺'],['ذَهَب','🥇']],
-'ظ':[['ظَرْف','✉️'],['ظُفْر','💅']]
-};
-const LET=Object.keys(D);
-const SHAPES={'ه':'هـ'};
-let save={};try{save=JSON.parse(localStorage.getItem('qiraati')||'{}')}catch(e){}
-function saveStars(key,stars){const old=Number(save[key])||0;const next=Math.max(old,stars);save[key]=next;try{if(next>old){const current=Number(localStorage.getItem('littleMuslimStars')||0)||0;localStorage.setItem('littleMuslimStars',String(current+(next-old)));}localStorage.setItem('qiraati',JSON.stringify(save));}catch(e){}}
-const $=document.getElementById('app');
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
-const total=()=>Object.values(save).reduce((a,b)=>a+b,0);
+const C = window.CURRICULUM, VR = window.VoiceRole;
+const D = C.WORDS, SHAPES = C.SHAPES, SW = C.SYLLABLE_WORDS;
+const LET = C.lettersInOrder();
+const VW = C.VOWELS.short.map(v => v.mark), VL = C.VOWELS.long.map(v => v.mark);
 
-function say(t){try{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
-let ac;function tone(f,d=.15,t='sine'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const yay=()=>{[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f),i*110))};
-const oops=()=>tone(180,.25,'square');
-function confetti(){for(let i=0;i<24;i++){const s=document.createElement('span');s.className='fall';s.textContent=pick(['⭐','🎉','🌟','🎈','✨']);s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
-
-function head(back){return `<header>${back?`<button class="btn alt" style="margin:0;padding:8px 18px" onclick="home()">🏠 الرئيسية</button>`:'<span class="owl">🦉</span>'}<h1>قراءتي الجديدة</h1><span class="pill">⭐ ${total()}</span></header>`}
-
-function home(){
-  $.innerHTML=head(false)+`<a class="btn alt" href="./index.html" style="display:inline-block;text-decoration:none">↩ العودة إلى المنصة</a><div><button class="btn alt" onclick="vStart()">🔊 المدود والحركات ${'⭐'.repeat(save.v||0)}</button><button class="btn alt" onclick="sStart()">🧩 رتّب المقاطع ${'⭐'.repeat(save.s||0)}</button></div><p class="q">أو اضغط على حرف لتتعلمه وتلعب! 🎮</p><div class="grid">`+
-  LET.map(l=>{const s=save[l]||0;return `<button class="tile" onclick="lesson('${l}')"><b>${SHAPES[l]||l}</b><small>${s?'⭐'.repeat(s):'☆☆☆'}</small></button>`}).join('')+`</div>`;
+let save = {};
+try { save = JSON.parse(localStorage.getItem('qiraati') || '{}'); } catch (e) {}
+function saveStars(key, stars) {
+  const old = Number(save[key]) || 0, next = Math.max(old, stars);
+  save[key] = next;
+  try {
+    if (next > old) {
+      const cur = Number(localStorage.getItem('littleMuslimStars') || 0) || 0;
+      localStorage.setItem('littleMuslimStars', String(cur + (next - old)));
+    }
+    localStorage.setItem('qiraati', JSON.stringify(save));
+  } catch (e) {}
 }
 
-function lesson(l){
-  const w=D[l];
-  $.innerHTML=head(true)+`<p class="big" onclick="say('حرف ${l}')">${SHAPES[l]||l}</p>
-  <div class="forms"><span>${l}</span><span>${l}ـ</span><span>ـ${l}ـ</span><span>ـ${l}</span></div>
-  <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p>
-  <div class="words">${w.map(x=>`<button class="wc" onclick="say('${x[0]}')"><i>${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
-  <button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button>`;
-  say('حرف '+l);
+const $ = document.getElementById('app');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const total = () => Object.values(save).reduce((a, b) => a + b, 0);
+const say = t => VR.speak(t, 'narrator');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+let ac;
+function tone(f, d = .15, t = 'sine') {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = .15;
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+  } catch (e) {}
+}
+const yay = () => [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f), i * 110));
+const oops = () => tone(180, .25, 'square');
+function confetti() {
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement('span');
+    s.className = 'fall'; s.textContent = pick(['⭐', '🎉', '🌟', '🎈', '✨']);
+    s.style.left = Math.random() * 95 + 'vw'; s.style.animationDelay = Math.random() * .8 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3600);
+  }
+}
+
+function head(back) {
+  return `<header>${back ? `<button class="btn alt sm" onclick="home()">🏠 الرئيسية</button>` : '<span class="owl" aria-hidden="true">🦉</span>'}<h1>قراءتي الجديدة</h1><button id="vbtn" class="btn alt sm" onclick="flipVoice()" aria-label="تبديل الصوت بين المعلمة والطفل">${VR.label()} ⇄</button><span class="pill" aria-label="مجموع النجوم">⭐ ${total()}</span></header>`;
+}
+function flipVoice() {
+  VR.toggle();
+  const b = document.getElementById('vbtn');
+  if (b) b.textContent = VR.label() + ' ⇄';
+  say('أنا ' + (VR.get() === 'teacher' ? 'المعلمة' : 'الطفل') + ' وسأقرأ معك');
+}
+
+function unitProgress(u) {
+  const done = u.letters.filter(l => (save[l] || 0) > 0).length;
+  return { done, total: u.letters.length };
+}
+
+function home() {
+  let html = head(false) +
+    `<div><a class="btn alt" href="./index.html" style="display:inline-block;text-decoration:none">↩ العودة إلى المنصة</a></div>
+     <div><button class="btn alt" onclick="vStart()">🔊 المدود والحركات ${'⭐'.repeat(save.v || 0)}</button><button class="btn alt" onclick="sStart()">🧩 رتّب المقاطع ${'⭐'.repeat(save.s || 0)}</button></div>
+     <p class="q">اختر وحدة من الكتاب، ثم حرفاً لتتعلمه وتلعب! 🎮</p>`;
+  html += C.UNITS.map(u => {
+    const p = unitProgress(u);
+    const pct = Math.round(p.done / p.total * 100);
+    return `<section class="unit" aria-labelledby="u-${u.id}">
+      <h2 id="u-${u.id}">الوحدة: ${u.title}</h2>
+      <div class="meta">صفحات ${u.pages} · ${p.done} من ${p.total} حروف</div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="تقدم الوحدة"><div style="width:${pct}%"></div></div>
+      <div class="grid">${u.letters.map(l => {
+        const s = save[l] || 0;
+        return `<button class="tile" onclick="lesson('${l}')" aria-label="حرف ${l}"><b>${SHAPES[l] || l}</b><small>${s ? '⭐'.repeat(s) : '☆☆☆'}</small></button>`;
+      }).join('')}</div>
+    </section>`;
+  }).join('');
+  $.innerHTML = html;
+}
+
+function lesson(l) {
+  const w = D[l];
+  const dlg = C.DIALOGUE(l, w[0]);
+  $.innerHTML = head(true) +
+    `<button class="letter3d" onclick="say('حرف ${l}')" aria-label="استمع إلى الحرف ${l}">${SHAPES[l] || l}</button>
+     <div class="forms"><span>${l}</span><span>${l}ـ</span><span>ـ${l}ـ</span><span>ـ${l}</span></div>
+     <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p>
+     <div class="words">${w.map(x => `<button class="wc" onclick="say('${x[0]}')"><i aria-hidden="true">${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
+     <div class="chat" id="chat">${dlg.map((d, i) => `<p class="bub ${d.role === 'teacher' ? 't' : 'c'}" data-i="${i}">${d.role === 'teacher' ? 'المعلمة: ' : 'الطفل: '}${d.text}</p>`).join('')}</div>
+     <div><button class="btn alt" onclick="runDialog('${l}')">🗣️ استمع إلى الحوار</button><button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button></div>`;
+}
+async function runDialog(l) {
+  const dlg = C.DIALOGUE(l, D[l][0]);
+  for (let i = 0; i < dlg.length; i++) {
+    const el = document.querySelector(`.bub[data-i="${i}"]`);
+    if (el) el.classList.add('now');
+    await VR.speak(dlg[i].text, dlg[i].role);
+    if (el) el.classList.remove('now');
+    await wait(250);
+  }
 }
 
 let G;
-function play(l){G={l,i:0,score:0,first:true};round()}
-function round(){
-  const {l,i}=G;
-  if(i>=5)return finish();
-  const type=i%2, mine=D[l][i%D[l].length];
-  const others=shuf(LET.filter(x=>x!==l));
+function play(l) { G = { l, i: 0, score: 0, first: true }; round(); }
+function round() {
+  const { l, i } = G;
+  if (i >= 5) return finish();
+  const mine = D[l][i % D[l].length];
+  const others = shuf(LET.filter(x => x !== l));
   let body;
-  if(type===0){
-    const wrong=others.slice(0,2).map(x=>pick(D[x]));
-    const opts=shuf([{w:mine,ok:1},...wrong.map(w=>({w,ok:0}))]);
-    body=`<p class="q">أيُّ صورةٍ تبدأ بحرف <b style="color:var(--pri);font-size:2rem">${SHAPES[l]||l}</b> ؟</p><div class="opts">${opts.map(o=>`<button class="wc" data-ok="${o.ok}" onclick="ans(this)"><i>${o.w[1]}</i>${o.w[0]}</button>`).join('')}</div>`;
-  }else{
-    const opts=shuf([l,others[0],others[1]]);
-    body=`<p class="q">بأيّ حرفٍ تبدأ هذه الكلمة؟</p><button class="wc" onclick="say('${mine[0]}')"><i>${mine[1]}</i>${mine[0]} 🔊</button><div class="opts">${opts.map(o=>`<button class="wc L" data-ok="${o===l?1:0}" onclick="ans(this)">${SHAPES[o]||o}</button>`).join('')}</div>`;
+  if (i % 2 === 0) {
+    const wrong = others.slice(0, 2).map(x => pick(D[x]));
+    const opts = shuf([{ w: mine, ok: 1 }, ...wrong.map(w => ({ w, ok: 0 }))]);
+    body = `<p class="q">أيُّ صورةٍ تبدأ بحرف <b style="color:var(--pri);font-size:2rem">${SHAPES[l] || l}</b> ؟</p><div class="opts">${opts.map(o => `<button class="wc" data-ok="${o.ok}" onclick="ans(this)"><i aria-hidden="true">${o.w[1]}</i>${o.w[0]}</button>`).join('')}</div>`;
+  } else {
+    const opts = shuf([l, others[0], others[1]]);
+    body = `<p class="q">بأيّ حرفٍ تبدأ هذه الكلمة؟</p><button class="wc" onclick="say('${mine[0]}')"><i aria-hidden="true">${mine[1]}</i>${mine[0]} 🔊</button><div class="opts">${opts.map(o => `<button class="wc L" data-ok="${o === l ? 1 : 0}" onclick="ans(this)">${SHAPES[o] || o}</button>`).join('')}</div>`;
     say(mine[0]);
   }
-  G.first=true;
-  $.innerHTML=head(true)+`<div class="bar"><div style="width:${i*20}%"></div></div>`+body;
+  G.first = true;
+  $.innerHTML = head(true) + `<div class="bar"><div style="width:${i * 20}%"></div></div>` + body;
 }
-function ans(b){
-  if(b.dataset.ok==='1'){
-    b.classList.add('good');yay();if(G.first)G.score++;
-    [...document.querySelectorAll('.opts .wc')].forEach(x=>x.onclick=null);
-    setTimeout(()=>{G.i++;round()},900);
-  }else{G.first=false;oops();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
+function ans(b) {
+  if (b.dataset.ok === '1') {
+    b.classList.add('good'); yay(); if (G.first) G.score++;
+    [...document.querySelectorAll('.opts .wc')].forEach(x => x.onclick = null);
+    setTimeout(() => { G.i++; round(); }, 900);
+  } else {
+    G.first = false; oops(); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400);
+  }
 }
-function finish(){
-  const s=G.score>=5?3:G.score>=3?2:1;
-  saveStars(G.l,s);
-  const i=LET.indexOf(G.l),nx=LET[i+1];
-  yay();confetti();
-  $.innerHTML=head(true)+`<div class="owl">🦉</div><p class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</p>
-  <p class="q">${s===3?'أحسنت! أنت بطل القراءة! 🏆':s===2?'عمل رائع! حاول مرة أخرى للنجوم الثلاث 💪':'محاولة جميلة! لنُعد اللعب ونتحسّن 😊'}</p>
-  <button class="btn" onclick="play('${G.l}')">🔁 العب مرة أخرى</button>
-  ${nx?`<button class="btn alt" onclick="lesson('${nx}')">الحرف التالي (${nx}) ⬅️</button>`:''}`;
-  say(s===3?'أحسنت':'عمل رائع');
+function finish() {
+  const s = G.score >= 5 ? 3 : G.score >= 3 ? 2 : 1;
+  saveStars(G.l, s);
+  const i = LET.indexOf(G.l), nx = LET[i + 1];
+  yay(); confetti();
+  $.innerHTML = head(true) + `<div class="owl" aria-hidden="true">🦉</div><p class="stars" aria-label="${s} من ثلاث نجوم">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</p>
+    <p class="q">${s === 3 ? 'أحسنت! أنت بطل القراءة! 🏆' : s === 2 ? 'عمل رائع! حاول مرة أخرى للنجوم الثلاث 💪' : 'محاولة جميلة! لنُعد اللعب ونتحسّن 😊'}</p>
+    <button class="btn" onclick="play('${G.l}')">🔁 العب مرة أخرى</button>
+    ${nx ? `<button class="btn alt" onclick="lesson('${nx}')">الحرف التالي (${SHAPES[nx] || nx}) ⬅️</button>` : ''}`;
+  say(s === 3 ? 'أحسنت' : 'عمل رائع');
 }
-function end(sc,key,again){
-  const s=sc>=5?3:sc>=3?2:1;saveStars(key,s);yay();confetti();
-  $.innerHTML=head(true)+`<div class="owl">🦉</div><p class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</p><p class="q">${s===3?'أحسنت! أنت بطل القراءة! 🏆':'عمل رائع! جرّب مرة أخرى للنجوم الثلاث 💪'}</p><button class="btn" onclick="${again}()">🔁 العب مرة أخرى</button>`;
-  say(s===3?'أحسنت':'عمل رائع');
+function end(sc, key, again) {
+  const s = sc >= 5 ? 3 : sc >= 3 ? 2 : 1;
+  saveStars(key, s); yay(); confetti();
+  $.innerHTML = head(true) + `<div class="owl" aria-hidden="true">🦉</div><p class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</p><p class="q">${s === 3 ? 'أحسنت! أنت بطل القراءة! 🏆' : 'عمل رائع! جرّب مرة أخرى للنجوم الثلاث 💪'}</p><button class="btn" onclick="${again}()">🔁 العب مرة أخرى</button>`;
+  say(s === 3 ? 'أحسنت' : 'عمل رائع');
 }
-const VW=['َ','ُ','ِ'],VL=['َا','ُو','ِي'];
+
 let H;
-function vStart(){
-  $.innerHTML=head(true)+`<p class="q">الفتحة <b style="font-size:2.4rem;color:var(--pri)">بَ</b> &nbsp; الضمة <b style="font-size:2.4rem;color:var(--pri)">بُ</b> &nbsp; الكسرة <b style="font-size:2.4rem;color:var(--pri)">بِ</b></p><p class="q">والمدود: <b style="font-size:2.4rem;color:var(--pri)">بَا &nbsp; بُو &nbsp; بِي</b></p><p class="q">اضغط على كل مقطع لتسمعه 👇</p><div class="opts">${[...VW,...VL].map(v=>`<button class="wc L" onclick="say('ب'+'${v}')">ب${v}</button>`).join('')}</div><button class="btn" onclick="vPlay()">🎮 هيا نلعب!</button>`;
+function vStart() {
+  const sym = m => `<b style="font-size:2.4rem;color:var(--pri)">ب${m}</b>`;
+  $.innerHTML = head(true) + `<p class="q">${C.VOWELS.short.map((v, k) => `${v.name} ${sym(VW[k])}`).join(' &nbsp; ')}</p><p class="q">والمدود: ${VL.map(m => sym(m)).join(' &nbsp; ')}</p><p class="q">اضغط على كل مقطع لتسمعه 👇</p><div class="opts">${[...VW, ...VL].map(v => `<button class="wc L" onclick="say('ب${v}')">ب${v}</button>`).join('')}</div><button class="btn" onclick="vPlay()">🎮 هيا نلعب!</button>`;
 }
-function vPlay(){H={i:0,sc:0};vRound()}
-function vRound(){
-  if(H.i>=5)return end(H.sc,'v','vPlay');
-  const ch=pick(LET.filter(x=>x!=='أ')),set=H.i%2?VL:VW,t=pick(set);
-  H.first=true;
-  $.innerHTML=head(true)+`<div class="bar"><div style="width:${H.i*20}%"></div></div><p class="q">اسمع المقطع واختر الصحيح 👂</p><button class="wc" onclick="say('${ch+t}')"><i>🔊</i>اسمع</button><div class="opts">${shuf(set).map(v=>`<button class="wc L" data-ok="${v===t?1:0}" onclick="vAns(this)">${ch+v}</button>`).join('')}</div>`;
-  say(ch+t);
+function vPlay() { H = { i: 0, sc: 0 }; vRound(); }
+function vRound() {
+  if (H.i >= 5) return end(H.sc, 'v', 'vPlay');
+  const ch = pick(LET.filter(x => x !== 'أ')), set = H.i % 2 ? VL : VW, t = pick(set);
+  H.first = true;
+  $.innerHTML = head(true) + `<div class="bar"><div style="width:${H.i * 20}%"></div></div><p class="q">اسمع المقطع واختر الصحيح 👂</p><button class="wc" onclick="say('${ch + t}')"><i aria-hidden="true">🔊</i>اسمع</button><div class="opts">${shuf(set).map(v => `<button class="wc L" data-ok="${v === t ? 1 : 0}" onclick="vAns(this)">${ch + v}</button>`).join('')}</div>`;
+  say(ch + t);
 }
-function vAns(b){
-  if(b.dataset.ok==='1'){b.classList.add('good');yay();if(H.first)H.sc++;[...document.querySelectorAll('.opts .wc')].forEach(x=>x.onclick=null);setTimeout(()=>{H.i++;vRound()},900)}
-  else{H.first=false;oops();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
+function vAns(b) {
+  if (b.dataset.ok === '1') { b.classList.add('good'); yay(); if (H.first) H.sc++; [...document.querySelectorAll('.opts .wc')].forEach(x => x.onclick = null); setTimeout(() => { H.i++; vRound(); }, 900); }
+  else { H.first = false; oops(); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); }
 }
-const SW=[['بَقَرَة','🐄',['بَ','قَ','رَة']],['سَمَكَة','🐟',['سَ','مَ','كَة']],['قَمَر','🌙',['قَ','مَر']],['جَمَل','🐪',['جَ','مَل']],['كِتَاب','📖',['كِ','تَاب']],['وَرْدَة','🌹',['وَرْ','دَة']],['نَحْلَة','🐝',['نَحْ','لَة']],['حِصَان','🐴',['حِ','صَان']],['شَجَرَة','🌳',['شَ','جَ','رَة']],['فَرَاشَة','🦋',['فَ','رَا','شَة']]];
-function sStart(){H={i:0,sc:0,q:shuf(SW).slice(0,5)};sRound()}
-function sRound(){
-  if(H.i>=5)return end(H.sc,'s','sStart');
-  const w=H.q[H.i];H.pos=0;H.first=true;
-  $.innerHTML=head(true)+`<div class="bar"><div style="width:${H.i*20}%"></div></div><p class="q">رتّب المقاطع لتكوّن الكلمة 🧩</p><button class="wc" onclick="say('${w[0]}')"><i>${w[1]}</i>🔊</button><p class="big" id="sl" style="font-size:3rem;min-height:4rem;color:var(--ink)"></p><div class="opts">${shuf(w[2].map((s,k)=>[s,k])).map(p=>`<button class="wc L" style="font-size:2.4rem" data-k="${p[1]}" onclick="sTap(this)">${p[0]}</button>`).join('')}</div>`;
+function sStart() { H = { i: 0, sc: 0, q: shuf(SW).slice(0, 5) }; sRound(); }
+function sRound() {
+  if (H.i >= 5) return end(H.sc, 's', 'sStart');
+  const w = H.q[H.i]; H.pos = 0; H.first = true;
+  $.innerHTML = head(true) + `<div class="bar"><div style="width:${H.i * 20}%"></div></div><p class="q">رتّب المقاطع لتكوّن الكلمة 🧩</p><button class="wc" onclick="say('${w[0]}')"><i aria-hidden="true">${w[1]}</i>🔊</button><p class="big" id="sl" aria-live="polite" style="font-size:3rem;min-height:4rem;color:var(--ink)"></p><div class="opts">${shuf(w[2].map((s, k) => [s, k])).map(p => `<button class="wc L" style="font-size:2.4rem" data-k="${p[1]}" onclick="sTap(this)">${p[0]}</button>`).join('')}</div>`;
   say(w[0]);
 }
-function sTap(b){
-  const w=H.q[H.i];
-  if(+b.dataset.k===H.pos){
-    b.classList.add('good');b.onclick=null;tone(600);
-    document.getElementById('sl').textContent+=w[2][H.pos];H.pos++;
-    if(H.pos===w[2].length){yay();say(w[0]);if(H.first)H.sc++;setTimeout(()=>{H.i++;sRound()},1300)}
-  }else{H.first=false;oops();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
+function sTap(b) {
+  const w = H.q[H.i];
+  if (+b.dataset.k === H.pos) {
+    b.classList.add('good'); b.onclick = null; tone(600);
+    document.getElementById('sl').textContent += w[2][H.pos]; H.pos++;
+    if (H.pos === w[2].length) { yay(); say(w[0]); if (H.first) H.sc++; setTimeout(() => { H.i++; sRound(); }, 1300); }
+  } else { H.first = false; oops(); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); }
 }
 home();
 </script>
