@@ -159,7 +159,16 @@ function lesson(l) {
      <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p>
      <div class="words">${w.map(x => `<button class="wc" onclick="say('${x[0]}')"><i aria-hidden="true">${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
      <div class="chat" id="chat">${dlg.map((d, i) => `<p class="bub ${d.role === 'teacher' ? 't' : 'c'}" data-i="${i}">${d.role === 'teacher' ? 'المعلمة: ' : 'الطفل: '}${d.text}</p>`).join('')}</div>
-     <div><button class="btn alt" onclick="runDialog('${l}')">🗣️ استمع إلى الحوار</button><button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button></div>`;
+     <div><button class="btn alt" onclick="runDialog('${l}')">🗣️ استمع إلى الحوار</button><button class="btn" onclick="readAlong('${l}')">📖 اقرأ معي</button><button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button></div>`;
+}
+async function readAlong(l) {
+  for (const x of D[l]) {
+    await VR.speak(x[0], 'teacher');
+    await wait(200);
+    await VR.speak(x[0], 'child');
+    await wait(300);
+  }
+  say('أحسنت، أعد الكلمات بصوتك');
 }
 async function runDialog(l) {
   const dlg = C.DIALOGUE(l, D[l][0]);
@@ -205,12 +214,18 @@ function finish() {
   const s = G.score >= 5 ? 3 : G.score >= 3 ? 2 : 1;
   saveStars(G.l, s);
   const i = LET.indexOf(G.l), nx = LET[i + 1];
+  const unit = C.UNITS.find(u => u.letters.includes(G.l));
+  const unitDone = unit && unitProgress(unit).done === unit.letters.length;
+  const ui = C.UNITS.indexOf(unit), nextUnit = C.UNITS[ui + 1];
   yay(); confetti();
-  $.innerHTML = head(true) + `<div class="owl" aria-hidden="true">🦉</div><p class="stars" aria-label="${s} من ثلاث نجوم">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</p>
+  const banner = unitDone
+    ? `<p class="q" aria-live="polite">🎉 أكملتَ وحدة: ${unit.title}</p>${nextUnit ? `<button class="btn alt" onclick="lesson('${nextUnit.letters[0]}')">الوحدة التالية: ${nextUnit.title} ⬅️</button>` : ''}`
+    : '';
+  $.innerHTML = head(true) + `<div class="owl" aria-hidden="true">🦉</div><p class="stars" aria-label="${s} من ثلاث نجوم">${'⭐'.repeat(s)}${'☆'.repeat(3 - s)}</p>${banner}
     <p class="q">${s === 3 ? 'أحسنت! أنت بطل القراءة! 🏆' : s === 2 ? 'عمل رائع! حاول مرة أخرى للنجوم الثلاث 💪' : 'محاولة جميلة! لنُعد اللعب ونتحسّن 😊'}</p>
     <button class="btn" onclick="play('${G.l}')">🔁 العب مرة أخرى</button>
-    ${nx ? `<button class="btn alt" onclick="lesson('${nx}')">الحرف التالي (${SHAPES[nx] || nx}) ⬅️</button>` : ''}`;
-  say(s === 3 ? 'أحسنت' : 'عمل رائع');
+    ${nx && !unitDone ? `<button class="btn alt" onclick="lesson('${nx}')">الحرف التالي (${SHAPES[nx] || nx}) ⬅️</button>` : ''}`;
+  say(unitDone ? 'أكملت الوحدة، أحسنت' : s === 3 ? 'أحسنت' : 'عمل رائع');
 }
 function end(sc, key, again) {
   const s = sc >= 5 ? 3 : sc >= 3 ? 2 : 1;

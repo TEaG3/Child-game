@@ -1,14 +1,16 @@
 {
-  "version": "1.2.8",
+  "version": "1.2.9",
   "releaseDate": "2026-12-03",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v48",
+  "cacheVersion": "little-muslim-v49",
   "features": [
     "Qiraati lessons follow the first-grade book order: six units and their letters",
     "Teacher/child narrator toggle (teacher voice or child voice) for lessons and games",
     "Dialogue lesson: teacher asks, child answers, each with its own voice",
     "Qiraati stars synchronized with the platform learning score",
-    "Offline service-worker cache includes curriculum.js and voice-role.js"
+    "Offline service-worker cache includes curriculum.js and voice-role.js",
+    "Read-along mode: teacher reads each word, child repeats it",
+    "Unit completion banner with a link to the next unit"
   ]
 }
