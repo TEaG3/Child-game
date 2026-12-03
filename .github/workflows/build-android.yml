@@ -33,7 +33,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: android-build
+  # Keep each commit's build independent; the current-main check below protects the shared release asset.
+  group: android-build-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   build:
@@ -101,8 +102,19 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+      - id: current-main
+        name: Verify this is the current main commit
+        run: |
+          head_sha="$(git ls-remote origin refs/heads/main | awk 'NR==1 {print $1}')"
+          if [ -z "$head_sha" ] || [ "$head_sha" != "$GITHUB_SHA" ]; then
+            echo "This build is not the current main commit; it will not publish the shared latest APK."
+            echo "is_current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_current=true" >> "$GITHUB_OUTPUT"
+            echo "Verified current main commit: $GITHUB_SHA"
+          fi
       - name: Build signed release APK when signing secrets are configured
-        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != '' }}
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != '' && steps.current-main.outputs.is_current == 'true' }}
         run: |
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/release-key.jks
           python - <<'PY'
@@ -142,6 +154,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Publish latest APK download
+        if: ${{ steps.current-main.outputs.is_current == 'true' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
