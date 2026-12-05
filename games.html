@@ -124,14 +124,14 @@ hud();renderWorlds();
   if(ranked[0]){focus(ranked[0].el);return;}
   const edge=all.filter(el=>el!==current).sort((x,y)=>{const a=center(x),b=center(y);return dir==='right'?a.x-b.x:dir==='left'?b.x-a.x:dir==='down'?a.y-b.y:b.y-a.y;});if(edge[0])focus(edge[0]);
  };
- const back=()=>{const active=document.activeElement;if(active&&active!==document.body&&active.matches('.back')){active.click();return;}const b=document.querySelector('#gameBack:not([hidden]),#worldBack:not([hidden]),#home');if(b){b.click();return;}if(history.length>1)history.back();};
+ const back=()=>{const active=document.activeElement;if(active&&active!==document.body&&active.matches('.back')&&visible(active)){active.click();return;}const b=['#gameBack','#worldBack','#home'].map(s=>document.querySelector(s)).find(el=>el&&visible(el));if(b){b.click();return;}if(history.length>1)history.back();};
  document.addEventListener('keydown',e=>{
   const code=e.keyCode||e.which||0,key=e.key||'',tag=(e.target&&e.target.tagName||'').toLowerCase();
   if(['input','textarea','select'].includes(tag)&&!['Escape','Backspace','BrowserBack'].includes(key))return;
   const direction=({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'})[key]||({19:'up',38:'up',20:'down',40:'down',21:'left',37:'left',22:'right',39:'right'})[code];
   if(direction){e.preventDefault();move(direction);return;}
   if(key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'||code===4||code===10009){e.preventDefault();back();return;}
-  if(key==='Enter'||key===' '||code===13||code===23||code===66){const active=document.activeElement;if(active&&active!==document.body&&active.matches(selector)){if(key===' '||code===23||code===66)e.preventDefault();active.click();}else first();}
+  if(code===23||code===66){const active=document.activeElement;if(active&&active!==document.body&&active.matches(selector)){e.preventDefault();active.click();}else first();}else if(key==='Enter'||key===' '||code===13){if(document.activeElement===document.body)first();}
  },true);
  document.addEventListener('focusin',e=>{if(e.target&&e.target.matches&&e.target.matches(selector))e.target.scrollIntoView({block:'nearest',inline:'nearest'});});
  window.addEventListener('load',()=>setTimeout(first,300));
