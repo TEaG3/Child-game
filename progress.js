@@ -293,7 +293,7 @@
         './voice-preferences.js', './game-audio.js', './cinematic-fx.js', './character-rotation.js',
         './assets/audio/click.ogg', './assets/audio/correct.ogg', './assets/audio/incorrect.ogg',
         './assets/audio/sparkle.ogg', './assets/audio/reward.ogg', './assets/audio/transition.ogg',
-        './assets/audio/open.ogg', './assets/audio/select.ogg', './manifest.webmanifest', './icon.svg',
+        './assets/audio/open.ogg', './assets/audio/select.ogg', './manifest.webmanifest', './version.json', './icon.svg',
         './abdulhay.webp', './abdulmuhaimin.webp', './aisha.webp', './rabbit.png', './cat.png', './sw.js'
       ];
       const letterAudioKeys = [
@@ -323,7 +323,18 @@
     data[id] = (Number(data[id]) || 0) + 1;
     save();
   }
+  function recordLetterProgress(letter) {
+    const value = String(letter || '').trim();
+    const alphabet = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+    if (!alphabet.includes(value)) return false;
+    if (!data.letters.includes(value)) {
+      data.letters.push(value);
+      save();
+    }
+    return true;
+  }
   window.recordActivityProgress = record;
+  window.recordLetterProgress = recordLetterProgress;
 
   const oldCoach = window.coachFeedback;
   if (typeof oldCoach === 'function') {
