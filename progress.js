@@ -286,15 +286,26 @@
     try {
       if (!('serviceWorker' in navigator) || !('caches' in window)) throw Error('المتصفح لا يدعم التخزين دون اتصال');
       await navigator.serviceWorker.ready;
-      const cache = await caches.open('little-muslim-v40');
+      const cache = await caches.open('little-muslim-v47');
       const files = [
-        './', './index.html', './games.html', './progress.js', './education-enhancements.js', './voice-preferences.js', './game-audio.js',
+        './', './index.html', './letters/index.html', './letters/style.css', './letters/script.js',
+        './games.html', './qiraati.html', './progress.js', './education-enhancements.js',
+        './voice-preferences.js', './game-audio.js', './cinematic-fx.js', './character-rotation.js',
         './assets/audio/click.ogg', './assets/audio/correct.ogg', './assets/audio/incorrect.ogg',
         './assets/audio/sparkle.ogg', './assets/audio/reward.ogg', './assets/audio/transition.ogg',
         './assets/audio/open.ogg', './assets/audio/select.ogg', './manifest.webmanifest', './icon.svg',
-        './boy.jpg', './girl.png', './rabbit.png', './cat.png', './sw.js'
+        './abdulhay.webp', './abdulmuhaimin.webp', './aisha.webp', './rabbit.png', './cat.png', './sw.js'
       ];
-      const results = await Promise.allSettled([...new Set(files)].map(file => cache.add(file)));
+      const letterAudioKeys = [
+        'alif','baa','taa','thaa','jeem','haa','khaa','daal','thaal','raa','zay','seen','sheen',
+        'saad','daad','taa-emphatic','zhaa','ayn','ghayn','faa','qaaf','kaaf','laam','meem',
+        'noon','haa-light','waaw','yaa'
+      ];
+      const letterAudioFiles = letterAudioKeys.flatMap(key => [
+        './assets/audio/letters/names/' + key + '.mp3',
+        './assets/audio/letters/sounds/' + key + '.mp3'
+      ]);
+      const results = await Promise.allSettled([...new Set([...files, ...letterAudioFiles])].map(file => cache.add(file)));
       const failed = results.filter(x => x.status === 'rejected').length;
       let size = '';
       if (navigator.storage && navigator.storage.estimate) {
@@ -349,12 +360,24 @@
     };
   }
 
-  var letterGrid=document.getElementById('letterGrid');if(letterGrid)letterGrid.addEventListener('click', e => {
+  var letterGrid=document.getElementById('letterGrid');
+  if (letterGrid) letterGrid.addEventListener('click', e => {
     const b = e.target.closest('[data-letter]');
-    if (!b) return;
-    const i = Number(b.dataset.letter);
+    if (!b || !letterGrid.contains(b)) return;
     const letters = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
-    const letter = letters[i];
+    const audioKeyToLetter = {
+      alif:'ا', baa:'ب', taa:'ت', thaa:'ث', jeem:'ج', haa:'ح', khaa:'خ',
+      daal:'د', thaal:'ذ', raa:'ر', zay:'ز', seen:'س', sheen:'ش', saad:'ص',
+      daad:'ض', 'taa-emphatic':'ط', zhaa:'ظ', ayn:'ع', ghayn:'غ', faa:'ف',
+      qaaf:'ق', kaaf:'ك', laam:'ل', meem:'م', noon:'ن', 'haa-light':'ه',
+      waaw:'و', yaa:'ي'
+    };
+    const rawIndex = b.dataset.index !== undefined ? b.dataset.index : b.dataset.letter;
+    const index = rawIndex !== '' && Number.isInteger(Number(rawIndex)) ? Number(rawIndex) : -1;
+    const rawKey = b.dataset.letter;
+    const letter = index >= 0 && index < letters.length
+      ? letters[index]
+      : (audioKeyToLetter[rawKey] || (letters.includes(rawKey) ? rawKey : null));
     if (letter && !data.letters.includes(letter)) {
       data.letters.push(letter);
       save();
