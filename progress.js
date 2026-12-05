@@ -286,7 +286,7 @@
     try {
       if (!('serviceWorker' in navigator) || !('caches' in window)) throw Error('المتصفح لا يدعم التخزين دون اتصال');
       await navigator.serviceWorker.ready;
-      const cache = await caches.open('little-muslim-v47');
+      const cache = await caches.open('little-muslim-v48');
       const files = [
         './', './index.html', './letters/index.html', './letters/style.css', './letters/script.js',
         './games.html', './qiraati.html', './progress.js', './education-enhancements.js',
