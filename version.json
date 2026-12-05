@@ -1,9 +1,9 @@
 {
-  "version": "1.2.7",
-  "releaseDate": "2026-12-03",
+  "version": "1.2.8",
+  "releaseDate": "2026-12-05",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v47",
+  "cacheVersion": "little-muslim-v48",
   "features": [
     "Qiraati Arabic letter lessons and interactive picture-word games",
     "Short vowels, long vowels and syllable-ordering activities",
