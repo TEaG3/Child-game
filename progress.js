@@ -324,7 +324,15 @@
     save();
   }
   function recordLetterProgress(letter) {
-    const value = String(letter || '').trim();
+    const keyToLetter = {
+      alif:'ا', baa:'ب', taa:'ت', thaa:'ث', jeem:'ج', haa:'ح', khaa:'خ',
+      daal:'د', thaal:'ذ', raa:'ر', zay:'ز', seen:'س', sheen:'ش', saad:'ص',
+      daad:'ض', taa2:'ط', 'taa-emphatic':'ط', zhaa:'ظ', ayn:'ع', ghayn:'غ',
+      faa:'ف', qaaf:'ق', kaaf:'ك', laam:'ل', meem:'م', noon:'ن',
+      haa2:'ه', 'haa-light':'ه', waaw:'و', yaa:'ي'
+    };
+    const raw = String(letter || '').trim();
+    const value = keyToLetter[raw] || raw;
     const alphabet = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
     if (!alphabet.includes(value)) return false;
     if (!data.letters.includes(value)) {
