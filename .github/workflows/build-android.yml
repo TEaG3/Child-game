@@ -21,7 +21,7 @@ on:
       - 'capacitor.config.json'
       - '.github/workflows/build-android.yml'
   push:
-    branches: [main]
+    branches: [main, fix/learning-progress-and-level-unlocks]
     paths:
       - 'index.html'
       - 'letters/**'
