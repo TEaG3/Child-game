@@ -1,5 +1,25 @@
 name: Build Android APK
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'letters/**'
+      - 'games.html'
+      - 'qiraati.html'
+      - 'education-enhancements.js'
+      - 'progress.js'
+      - 'voice-preferences.js'
+      - 'game-audio.js'
+      - 'cinematic-fx.js'
+      - 'character-rotation.js'
+      - 'assets/audio/**'
+      - 'sw.js'
+      - 'version.json'
+      - 'manifest.webmanifest'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-android.yml'
   push:
     branches: [main]
     paths:
@@ -81,9 +101,10 @@ jobs:
           node --check android-web/education-enhancements.js
           node --check android-web/cinematic-fx.js
           node --check android-web/game-audio.js
+          node --check android-web/letters/script.js
           python - <<'PY'
           import re, subprocess
-          for page in ("android-web/index.html", "android-web/qiraati.html"):
+          for page in ("android-web/index.html", "android-web/qiraati.html", "android-web/games.html", "android-web/letters/index.html"):
               html = open(page, encoding="utf-8").read()
               scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
               for number, source in enumerate(scripts, 1):
