@@ -89,7 +89,7 @@ function pageText(){
  const scope=currentScope();
  const title=scope.querySelector('h1,h2,h3,.panel-head h2,.q')||document.querySelector('main h1,main h2,h1');
  const heading=clean(title&&title.textContent);
- const selectors=['#readWord','.read-word','.word','#mathQuestion','#islamText','.dua','#big-letter','#chosenLetter','.huge-letter','.question','.prompt','.hint','.q','p','[data-teacher-text]'];
+ const selectors=['#readWord','.read-word','.word','#mathQuestion','#islamText','.dua','#big-letter','#chosenLetter','#writeTarget','.huge-letter','.question','.prompt','.hint','.q','p','[data-teacher-text]'];
  let detail='';
  for(const selector of selectors){
   const nodes=scope.querySelectorAll(selector);
@@ -127,7 +127,7 @@ function lessonContext(){
  const readWord=scope.querySelector('#readWord,.read-word,.word,[data-current-word]');
  const math=scope.querySelector('#mathQuestion,.math-question,[data-math-question]');
  const islam=scope.querySelector('#islamText,.dua,[data-dua]');
- const bigLetter=scope.querySelector('#big-letter,#chosenLetter,.big-letter,.letter-card .big');
+ const bigLetter=scope.querySelector('#big-letter,#chosenLetter,#writeTarget,.big-letter,.letter-card .big');
  const letterName=scope.querySelector('#letter-name-display,.current-letter-text');
  const options=[...scope.querySelectorAll('#readChoices button,#mathChoices button,#quiz-options button,#choices button,.choices button,.opts button,.wc,[data-answer-option]')]
   .filter(visible).map(b=>clean(b.innerText||b.textContent)).filter(Boolean);
