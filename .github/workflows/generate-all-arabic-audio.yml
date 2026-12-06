@@ -1,0 +1,85 @@
+name: Generate Complete Arabic Audio Library
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "اختر مجموعة الأصوات"
+        required: true
+        default: "all"
+        type: choice
+        options: [all, letters, words, adhkar]
+      voice:
+        description: "الصوت العربي الموحد"
+        required: true
+        default: "Sulafat"
+        type: choice
+        options: [Sulafat, Algieba, Aoede, Callirrhoe, Kore, Leda, Achernar, Despina, Erinome, Vindemiatrix]
+      confirm_free_tier:
+        description: "أؤكد أن المفتاح تابع لمشروع Free Tier وأن الفوترة غير مفعّلة"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: complete-arabic-audio-library
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate offline Arabic audio assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Require Free Tier confirmation
+        if: ${{ inputs.confirm_free_tier != true }}
+        run: |
+          echo "::error::Confirm Free Tier and billing disabled before generation."
+          exit 1
+      - name: Install MP3 encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate selected audio batch
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CONFIRM_FREE_TIER: ${{ inputs.confirm_free_tier }}
+          AUDIO_BATCH: ${{ inputs.batch }}
+          TTS_VOICE: ${{ inputs.voice }}
+        run: python scripts/generate_all_arabic_audio.py
+      - name: Commit generated MP3s and resumable state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/letters assets/audio/words assets/audio/adhkar assets/audio/generated-manifest.json .gemini-audio-state.json generation-status.json
+          if git diff --cached --quiet; then
+            echo "No new audio files to commit."
+          else
+            git commit -m "Generate offline Arabic learning audio assets"
+            git push origin HEAD:main
+          fi
+      - name: Upload generation status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-audio-generation-status
+          path: |
+            generation-status.json
+            .gemini-audio-state.json
+            assets/audio/generated-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Show completion state
+        if: success()
+        run: |
+          python -c "import json; d=json.load(open('generation-status.json')); print('Complete' if d['complete'] else 'Partial: rerun later to resume after quota reset')"
