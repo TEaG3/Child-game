@@ -38,7 +38,8 @@ button:focus-visible,a:focus-visible{outline:4px solid #e69b00!important;outline
 @media(pointer:fine) and (hover:hover){button:hover:not(:disabled){filter:brightness(1.06)}}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 
-@media(min-width:1100px) and (orientation:landscape){#gameBody .grid{max-width:1080px;gap:clamp(10px,1.4vw,18px)}#gameBody .card{min-height:clamp(100px,11vw,160px)}}@media(max-width:400px){#gameBody .grid{gap:6px}#gameBody .card{min-height:64px}}\n</style></head>
+@media(min-width:1100px) and (orientation:landscape){#gameBody .grid{max-width:1080px;gap:clamp(10px,1.4vw,18px)}#gameBody .card{min-height:clamp(100px,11vw,160px)}}@media(max-width:400px){#gameBody .grid{gap:6px}#gameBody .card{min-height:64px}}
+</style></head>
 <body><div id="app">
 <header><div class="brand">🌙 رحلة المسلم الصغير — الألعاب</div><div class="stats"><span class="stat">🪙 <b id="coins">0</b></span><span class="stat">⭐ <b id="stars">0</b></span><button class="iconbtn" id="sound">🔊</button><button class="iconbtn theme-toggle" type="button" data-theme-toggle aria-label="تغيير المظهر">🎨</button><button class="iconbtn" id="home">⌂</button></div></header>
 <section id="homeScreen" class="screen on"><div class="hero"><h1>🎮 مغامرة المعرفة — 2000 مرحلة</h1><p>20 عالماً، في كل عالم 100 مرحلة. اقلب البطاقات وطابق الأزواج واجمع النجوم. تتدرج الصعوبة مع تقدمك!</p></div><div class="meter"><i id="overall" style="width:0%"></i></div><p class="hint" id="overallText">0% من الرحلة</p><section class="hero" aria-label="الصوت"><h2>🔊 أصوات اللعبة</h2><small>يمكن تشغيل المؤثرات من زر الصوت. نطق الحروف الفردية متاح في القسم التعليمي.</small></section><div class="worlds" id="worlds"></div></section>
