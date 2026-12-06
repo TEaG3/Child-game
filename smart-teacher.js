@@ -69,7 +69,7 @@ function say(t){
 }
 function visible(el){return !!(el&&(el.offsetWidth||el.offsetHeight||el.getClientRects().length))&&!el.hidden;}
 function currentScope(){
- const active=document.querySelector('main .panel.active,.screen.on,[role="tabpanel"]:not([hidden])');
+ const active=document.querySelector('main .panel.active,.screen.on,.screen.active,[role="tabpanel"]:not([hidden])');
  if(active&&visible(active))return active;
  const app=document.querySelector('#app');
  if(app&&app.textContent.trim())return app;
@@ -84,7 +84,7 @@ function pageText(){
  const scope=currentScope();
  const title=scope.querySelector('h1,h2,h3,.panel-head h2,.q')||document.querySelector('main h1,main h2,h1');
  const heading=clean(title&&title.textContent);
- const selectors=['.question','.prompt','.read-word','.dua','.hint','.q','p','[data-teacher-text]'];
+ const selectors=['#readWord','.read-word','.word','#mathQuestion','#islamText','.dua','#big-letter','#chosenLetter','.huge-letter','.question','.prompt','.hint','.q','p','[data-teacher-text]'];
  let detail='';
  for(const selector of selectors){
   const nodes=scope.querySelectorAll(selector);
