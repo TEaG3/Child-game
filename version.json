@@ -4,7 +4,9 @@
   "channel": "stable",
   "updateMode": "service-worker-prompt",
   "cacheVersion": "little-muslim-v57",
-  "features": [\n    "Integrated page-aware Arabic smart teacher with spoken page guidance and optional voice input",\n    "Removed the duplicate legacy day/night button; the four-theme selector is the single theme control",
+  "features": [
+    "Integrated page-aware Arabic smart teacher with spoken page guidance and optional voice input",
+    "Removed the duplicate legacy day/night button; the four-theme selector is the single theme control",
     "Qiraati Arabic letter lessons and interactive picture-word games",
     "Short vowels, long vowels and syllable-ordering activities",
     "Qiraati stars synchronized with the platform learning score",
