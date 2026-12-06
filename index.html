@@ -54,6 +54,20 @@ footer{text-align:center;color:#678078;font-size:12px;margin:28px 0 10px;line-he
  button:focus,a:focus,[role="button"]:focus,.tile:focus,.category-card:focus{outline:5px solid #e69b00!important;outline-offset:5px!important;box-shadow:0 0 0 3px #fff!important}
 }
 @media (hover:none) and (pointer:coarse) and (min-width:800px){button,a,[role="button"],.tile,.category-card{min-height:54px}}
+
+/* Responsive layout hardening: phones, tablets, desktop and TV resolutions. */
+html{width:100%;min-width:0;overflow-x:clip}body{width:100%;min-width:0;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}main,.panel,.hero,.progress,.coach-box,.category-cards,.tiles{min-width:0}
+button,a,.tile,.category-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a,[role="button"],.tile,.category-card{cursor:pointer}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,.tile:focus-visible,.category-card:focus-visible{outline:4px solid #e69b00!important;outline-offset:3px!important}
+@media(max-width:360px){header{align-items:flex-start;gap:8px}.brand{min-width:0;flex:1}.brand h1{font-size:15px}.top-actions{gap:5px}.download-app{white-space:normal;text-align:center;max-width:112px}main{padding-inline:10px}.tiles{gap:8px}.tile{padding:11px;min-width:0}.tile b{font-size:14px}.tile small{font-size:11px}.progress{gap:7px;padding:10px}.streak-badge{font-size:10px;padding:5px 7px}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:1100px){main{max-width:100%;padding-inline:clamp(18px,3vw,34px)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr)}}
+@media(min-width:1100px) and (orientation:landscape){main{max-width:1500px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:520px) and (orientation:landscape){header{position:relative;padding-block:8px}main{padding-block:10px}.hero{padding:12px}.mascots img{height:clamp(58px,17vh,100px)}.coach-box{min-height:72px;margin:8px 0}.coach-box img{width:64px;height:64px}.section-title{margin:12px 2px 8px}.panel{min-height:0}}
+@media(pointer:fine) and (hover:hover){button:hover:not(:disabled),a:hover,.tile:hover,.category-card:hover{filter:brightness(1.035)}}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+
 </style></head>
 <body>
 <header><div class="brand"><span class="moon">🌙</span><div><h1>رحلة المسلم الصغير</h1><small>نتعلّم، نلعب، ونكبر بالعلم والأخلاق</small></div></div><div class="top-actions"><button class="round" id="soundBtn" aria-label="تشغيل الصوت">🔊</button><button class="round" id="homeBtn" aria-label="الرئيسية">⌂</button><a class="download-app" href="https://github.com/TEaG3/Child-game/releases/download/android-latest/app-debug.apk" aria-label="تحميل تطبيق أندرويد">⬇ تحميل التطبيق</a></div></header>
