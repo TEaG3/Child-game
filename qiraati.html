@@ -88,7 +88,24 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const total=()=>Object.values(save).reduce((a,b)=>a+b,0);
 
+const LETTER_AUDIO_SLUGS={'أ':'alif','ب':'baa','ت':'taa','ث':'thaa','ج':'jeem','ح':'haa','خ':'khaa','د':'daal','ذ':'thaal','ر':'raa','ز':'zay','س':'seen','ش':'sheen','ص':'saad','ض':'daad','ط':'taa-emphatic','ظ':'zhaa','ع':'ayn','غ':'ghayn','ف':'faa','ق':'qaaf','ك':'kaaf','ل':'laam','م':'meem','ن':'noon','ه':'haa-light','و':'waaw','ي':'yaa'};
+let activeLetterAudio=null;
 function say(t){try{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function playLetterAudio(kind,letter){
+ const slug=LETTER_AUDIO_SLUGS[letter],fallback=kind==='names'?'حرف '+letter:letter;
+ if(!slug){say(fallback);return}
+ try{
+  if(activeLetterAudio){activeLetterAudio.pause();activeLetterAudio.currentTime=0}
+  const audio=new Audio('./assets/audio/letters/'+kind+'/'+slug+'.mp3');
+  activeLetterAudio=audio;
+  let fallbackUsed=false;
+  const fallbackToSpeech=()=>{if(fallbackUsed)return;fallbackUsed=true;if(activeLetterAudio===audio)activeLetterAudio=null;say(fallback)};
+  audio.addEventListener('error',fallbackToSpeech,{once:true});
+  audio.addEventListener('ended',()=>{if(activeLetterAudio===audio)activeLetterAudio=null},{once:true});
+  const result=audio.play();
+  if(result&&typeof result.catch==='function')result.catch(fallbackToSpeech);
+ }catch(e){say(fallback)}
+}
 let ac;function tone(f,d=.15,t='sine'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const yay=()=>{[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f),i*110))};
 const oops=()=>tone(180,.25,'square');
@@ -103,12 +120,13 @@ function home(){
 
 function lesson(l){
   const w=D[l];
-  $.innerHTML=head(true)+`<p class="big" onclick="say('حرف ${l}')">${SHAPES[l]||l}</p>
+  $.innerHTML=head(true)+`<p class="big" role="button" tabindex="0" aria-label="تشغيل اسم الحرف" onclick="playLetterAudio('names','${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playLetterAudio('names','${l}')}">${SHAPES[l]||l}</p>
   <div class="forms"><span>${l}</span><span>${l}ـ</span><span>ـ${l}ـ</span><span>ـ${l}</span></div>
+  <div class="words" aria-label="تسجيلات الحرف"><button class="btn alt" type="button" onclick="playLetterAudio('names','${l}')">🔊 اسم الحرف</button><button class="btn alt" type="button" onclick="playLetterAudio('sounds','${l}')">🔉 صوت الحرف</button></div>
   <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p>
   <div class="words">${w.map(x=>`<button class="wc" onclick="say('${x[0]}')"><i>${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
   <button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button>`;
-  say('حرف '+l);
+  playLetterAudio('names',l);
 }
 
 let G;
@@ -130,6 +148,7 @@ function round(){
   }
   G.first=true;
   $.innerHTML=head(true)+`<div class="bar"><div style="width:${i*20}%"></div></div>`+body;
+  if(type===0)playLetterAudio('sounds',l);
 }
 function ans(b){
   if(b.dataset.ok==='1'){
