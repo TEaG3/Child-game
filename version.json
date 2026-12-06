@@ -1,20 +1,20 @@
 {
-  "version": "1.2.11",
+  "version": "1.2.12",
   "releaseDate": "2026-12-06",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v51",
+  "cacheVersion": "little-muslim-v52",
   "features": [
     "Qiraati Arabic letter lessons and interactive picture-word games",
     "Short vowels, long vowels and syllable-ordering activities",
     "Qiraati stars synchronized with the platform learning score",
-    "Offline service-worker cache includes qiraati.html",
     "Android Capacitor 9 build runs on Node.js 24",
     "Four synchronized themes: morning white, night dark, beige and light green",
     "Theme preference persists across home, games and Qiraati screens",
     "Responsive UI refinements for phone, tablet, desktop and TV layouts",
     "دمج التسجيلات الصوتية لأسماء الحروف وأصواتها في قراءتي الجديدة مع النطق الآلي الاحتياطي",
-    "أيقونة Android جديدة بصورة الكعبة المشرفة"
+    "أيقونة Android جديدة بصورة الكعبة المشرفة",
+    "Android offline bundle includes shared theme stylesheet and theme manager"
   ],
   "date": "2026-12-06"
 }
