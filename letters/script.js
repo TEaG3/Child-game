@@ -43,11 +43,11 @@ function playLetterRecording(kind,letter,fallbackText){
  if(!slug)return speakFallback(fallbackText||letter);
  if(activeRecording){activeRecording.pause();activeRecording.currentTime=0;activeRecording=null;}
  return new Promise(resolve=>{
-  let settled=false;
+  let settled=false,fallbackStarted=false;
   const finish=value=>{if(settled)return;settled=true;resolve(value)};
   const audio=new Audio('../assets/audio/letters/'+kind+'/'+slug+'.mp3');
   activeRecording=audio;audio.preload='auto';
-  const fallback=()=>{if(activeRecording===audio)activeRecording=null;speakFallback(fallbackText||letter).then(finish)};
+  const fallback=()=>{if(fallbackStarted)return;fallbackStarted=true;if(activeRecording===audio)activeRecording=null;speakFallback(fallbackText||letter).then(finish)};
   audio.addEventListener('ended',()=>{if(activeRecording===audio)activeRecording=null;finish(true)},{once:true});
   audio.addEventListener('error',fallback,{once:true});
   try{const p=audio.play();if(p&&p.catch)p.catch(fallback)}catch(_){fallback()}
