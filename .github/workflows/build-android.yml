@@ -16,6 +16,8 @@ on:
       - 'assets/audio/**'
       - 'sw.js'
       - 'version.json'
+      - 'themes.css'
+      - 'theme-manager.js'
       - 'manifest.webmanifest'
       - 'package.json'
       - 'capacitor.config.json'
@@ -82,7 +84,7 @@ jobs:
       - name: Prepare offline web bundle
         run: |
           mkdir -p android-web
-          cp index.html games.html qiraati.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
+          cp index.html games.html qiraati.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg themes.css theme-manager.js abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
           cp -R letters android-web/
           mkdir -p android-web/assets/audio
           cp assets/audio/*.ogg assets/audio/LICENSE-KENNEY-CC0.txt android-web/assets/audio/
@@ -90,12 +92,15 @@ jobs:
           test -s android-web/cat.png
           test -s android-web/qiraati.html
           test -s android-web/version.json
+          test -s android-web/themes.css
+          test -s android-web/theme-manager.js
           test -s android-web/letters/index.html
           test -s android-web/letters/script.js
           test -s android-web/letters/style.css
           test -s android-web/assets/audio/letters/names/alif.mp3
           test -s android-web/assets/audio/letters/sounds/alif.mp3
           node --check android-web/character-rotation.js
+          node --check android-web/theme-manager.js
           node --check android-web/progress.js
           node --check android-web/voice-preferences.js
           node --check android-web/education-enhancements.js
