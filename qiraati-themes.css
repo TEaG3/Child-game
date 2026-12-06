@@ -1,0 +1,15 @@
+/* Four shared themes for Qiraati, preserving its original lesson layout. */
+html[data-theme="morning"]{color-scheme:light;--bg:#fff7e0;--card:#ffffff;--ink:#2b2350;--pri:#ff7a1a;--sec:#2bb3a3;--sh:rgba(43,35,80,.18);--ok:#3cc45a;--bad:#ff5b5b}
+html[data-theme="night"]{color-scheme:dark;--bg:#1d1a3a;--card:#2c2860;--ink:#fff4d6;--pri:#ffc56b;--sec:#70d9cb;--sh:rgba(0,0,0,.4);--ok:#3bbd75;--bad:#ff7777}
+html[data-theme="beige"]{color-scheme:light;--bg:#f0e5d3;--card:#fff9ed;--ink:#493b2d;--pri:#986b3d;--sec:#718b72;--sh:rgba(73,59,45,.18);--ok:#5d9a61;--bad:#bd5a4e}
+html[data-theme="mint"]{color-scheme:light;--bg:#e4f8ed;--card:#f8fff9;--ink:#174637;--pri:#17664c;--sec:#2b9d87;--sh:rgba(23,70,55,.16);--ok:#3b9d5b;--bad:#c65353}
+html[data-theme] body{background:var(--bg)!important;color:var(--ink)!important}
+html[data-theme] .pill,html[data-theme] .tile,html[data-theme] .forms span,html[data-theme] .wc,html[data-theme] .unit,html[data-theme] .bub{background:var(--card);color:var(--ink)}
+html[data-theme] .big,html[data-theme] h1,html[data-theme] .tile b,html[data-theme] .wc em{color:var(--pri)}
+html[data-theme] .unit h2,html[data-theme] .bub.t{border-color:var(--sec);color:var(--sec)}
+html[data-theme] .btn{background:var(--pri);box-shadow:0 5px 0 color-mix(in srgb,var(--pri) 70%,#000);color:#fff}
+html[data-theme] .btn.alt{background:var(--sec);box-shadow:0 5px 0 color-mix(in srgb,var(--sec) 70%,#000)}
+html[data-theme="night"] .good{background:#3bbd75!important;color:#fff}
+html[data-theme="night"] .btn{color:#241b36}
+header .theme-toggle{min-width:42px;min-height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.2);color:inherit;font:700 21px Tahoma,Arial;cursor:pointer}
+header .theme-toggle:focus-visible{outline:3px solid #e6a400;outline-offset:3px}
