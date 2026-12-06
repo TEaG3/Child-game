@@ -6,7 +6,7 @@ const script=document.currentScript;
 const root=script&&script.src?new URL('.',script.src).href:'./';
 const avatar=new URL('aisha.webp',root).href;
 const KEY='littleMuslimTeacherAutoRead';
-let autoRead=true, lastText='', timer=0, recognition=null, expanded=false;
+let autoRead=true, lastText='', timer=0, recognition=null, expanded=false, activeLesson=null;
 try{const saved=localStorage.getItem(KEY);if(saved==='0')autoRead=false;else if(saved==='1')autoRead=true;}catch(_){}
 const style=document.createElement('style');
 style.textContent=`
@@ -40,6 +40,7 @@ host.innerHTML=`
   <div class="lm-status" id="lmTeacherStatus" role="status" aria-live="polite">القراءة الصوتية من أصوات جهازك، ولا تحتاج إلى اشتراك.</div>
   <div class="lm-controls">
    <button type="button" class="lm-action primary" id="lmTeacherRead">📖 اقرئي الصفحة</button>
+   <button type="button" class="lm-action" id="lmTeacherAsk">❓ اختبريني</button>
    <button type="button" class="lm-action" id="lmTeacherListen">🎙️ أجيبيني</button>
    <button type="button" class="lm-action" id="lmTeacherAuto" aria-pressed="${autoRead}">🔁 القراءة التلقائية: ${autoRead?'مفعّلة':'متوقفة'}</button>
    <button type="button" class="lm-action" id="lmTeacherStop">⏹ إيقاف الصوت</button>
@@ -108,6 +109,74 @@ function pageText(){
  parts.push('استمع جيداً، ثم حاول أن تكرر أو تجيب بنفسك. أنت تستطيع!');
  return parts.join(' ');
 }
+function normalizeArabic(value){
+ return String(value||'').toLowerCase().normalize('NFD')
+  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  .replace(/[^\p{L}\p{N}]/gu,'');
+}
+function lessonContext(){
+ const scope=currentScope();
+ const text=clean(scope.innerText||scope.textContent||'');
+ const readWord=scope.querySelector('#readWord,.read-word,[data-current-word]');
+ const math=scope.querySelector('#mathQuestion,.math-question,[data-math-question]');
+ const islam=scope.querySelector('#islamText,.dua,[data-dua]');
+ const bigLetter=scope.querySelector('#big-letter,#chosenLetter,.big-letter,.letter-card .big');
+ const letterName=scope.querySelector('#letter-name-display,.current-letter-text');
+ const options=[...scope.querySelectorAll('#readChoices button,#mathChoices button,#quiz-options button,#choices button,.choices button,.opts button,[data-answer-option]')]
+  .filter(visible).map(b=>clean(b.innerText||b.textContent)).filter(Boolean);
+ let kind='general', expected='', question='', explanation='';
+ if(math){
+  kind='math';const q=clean(math.textContent);
+  const digits=q.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  const m=digits.match(/(\d+)\s*([+＋−-])\s*(\d+)/);
+  if(m){const a=+m[1],b=+m[3];expected=String(m[2]==='+'||m[2]==='＋'?a+b:a-b);}
+  question='كم ناتج هذه المسألة؟ '+q;explanation='فكر في العملية الحسابية ثم قل الناتج.';
+ }else if(readWord){
+  kind='reading';expected=clean(readWord.textContent);question='اقرأ الكلمة الظاهرة أمامك.';explanation='حاول أن تنطق الكلمة بوضوح.';
+ }else if(islam){
+  kind='islam';expected=clean(islam.textContent);question='ردد هذا الذكر بعدي: '+expected;explanation='استمع إلى الذكر وحاول ترديده بهدوء.';
+ }else if(letterName||bigLetter){
+  kind='letter';expected=clean((letterName&&letterName.textContent)||(bigLetter&&bigLetter.textContent));
+  question=letterName?'ما اسم هذا الحرف؟':'ما الحرف الذي تراه أمامك؟';explanation='انظر إلى الحرف وحاول أن تقول اسمه.';
+ }else if(options.length){
+  kind='choice';question='انظر إلى الاختيارات، ثم أخبرني أي إجابة تراها صحيحة.';explanation='فكر جيداً قبل الإجابة.';
+ }
+ return {kind,expected,question,explanation,options,text};
+}
+function askLesson(){
+ activeLesson=lessonContext();
+ let prompt=activeLesson.question||'ماذا تعلمت في هذه الصفحة؟ أخبرني بكلمة واحدة.';
+ if(activeLesson.kind==='general')prompt+=' '+pageText();
+ say('هيا يا بطل! '+prompt);
+}
+function evaluateAnswer(answer){
+ const spoken=clean(answer), a=normalizeArabic(spoken), lesson=activeLesson||lessonContext();
+ if(!a){say('لم أسمع إجابتك بوضوح. حاول مرة أخرى يا بطل.');return;}
+ let correct=false,known=false;
+ if(lesson.expected){
+  known=true;const expected=normalizeArabic(lesson.expected);
+  if(lesson.kind==='math'){
+   const digits=spoken.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+   correct=digits.match(/\d+/)?.[0]===lesson.expected;
+  }else{
+   correct=a===expected||a.includes(expected)||expected.includes(a);
+  }
+ }
+ if(lesson.kind==='choice'&&lesson.options.length){
+  known=true;correct=lesson.options.some(option=>{const n=normalizeArabic(option);return n&&(a===n||a.includes(n)||n.includes(a));});
+ }
+ if(!known){
+  say('أحسنت يا بطل على المشاركة! سمعت إجابتك: '+spoken+'. دعنا نراجع الدرس معاً ونحاول مرة أخرى.');
+ }else if(correct){
+  say('رائع جداً! إجابتك صحيحة. '+(lesson.kind==='math'?'أنت بطل في الحساب!':'أحسنت، واصل التعلم!'));
+ }else{
+  const hint=lesson.kind==='math'?'تذكر أن تجمع أو تطرح العددين بهدوء.':lesson.kind==='letter'?'استمع إلى اسم الحرف مرة أخرى ثم حاول.':'استمع إلى الكلمة مرة أخرى ورددها ببطء.';
+  say('محاولة جميلة! لا بأس، نتعلم من المحاولة. '+hint+(lesson.expected?' الإجابة التي نتدرب عليها هي: '+lesson.expected+'.':''));
+ }
+}
+
 function readPage(force){
  const text=pageText();
  if(!force&&text===lastText)return;
@@ -124,6 +193,7 @@ $('lmTeacherToggle').addEventListener('click',()=>{
  if(expanded){say('مرحباً يا بطل! أنا المعلمة عائشة. أستطيع قراءة الصفحة ومساعدتك على التعلم.');}
 });
 $('lmTeacherRead').addEventListener('click',()=>readPage(true));
+$('lmTeacherAsk').addEventListener('click',askLesson);
 $('lmTeacherStop').addEventListener('click',()=>{
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
  if(recognition)try{recognition.stop()}catch(_){}
@@ -146,7 +216,7 @@ $('lmTeacherListen').addEventListener('click',()=>{
   status('أنا أستمع إليك… تكلّم بوضوح.');
   recognition.onresult=e=>{
    const answer=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';
-   if(answer){const response='سمعتك تقول: '+answer+'. أحسنت على المحاولة! هيا نراجع الإجابة معاً.';say(response);}
+   if(answer)evaluateAnswer(answer);
    else status('لم أسمع إجابة واضحة. حاول مرة أخرى.');
   };
   recognition.onerror=()=>status('لم أتمكن من سماعك. تأكد من إذن الميكروفون ثم حاول مجدداً.');
