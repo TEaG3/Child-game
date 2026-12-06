@@ -5,7 +5,7 @@ import ast, base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, 
 from pathlib import Path
 
 ROOT=Path(".")
-MODEL="gemini-3.8-flash-tts"
+MODEL="gemini-3.8-flash-lite-tts"
 ENDPOINT="https://generativelanguage.googleapis.com/v1beta/interactions"
 STATE_PATH=ROOT/".gemini-audio-state.json"
 STATUS_PATH=ROOT/"generation-status.json"
