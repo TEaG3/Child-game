@@ -18,6 +18,9 @@ on:
       - 'version.json'
       - 'themes.css'
       - 'theme-manager.js'
+      - 'smart-teacher.js'
+      - 'qiraati-themes.css'
+      - 'reading/**'
       - 'manifest.webmanifest'
       - 'package.json'
       - 'capacitor.config.json'
@@ -42,6 +45,11 @@ on:
       - 'assets/audio/**'
       - 'sw.js'
       - 'version.json'
+      - 'themes.css'
+      - 'theme-manager.js'
+      - 'smart-teacher.js'
+      - 'qiraati-themes.css'
+      - 'reading/**'
       - 'manifest.webmanifest'
       - 'icon.svg'
       - '*.jpg'
@@ -84,8 +92,8 @@ jobs:
       - name: Prepare offline web bundle
         run: |
           mkdir -p android-web
-          cp index.html games.html qiraati.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg themes.css theme-manager.js abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
-          cp -R letters android-web/
+          cp index.html games.html qiraati.html progress.js voice-preferences.js game-audio.js cinematic-fx.js education-enhancements.js character-rotation.js sw.js version.json manifest.webmanifest icon.svg themes.css theme-manager.js smart-teacher.js qiraati-themes.css abdulhay.webp abdulmuhaimin.webp aisha.webp rabbit.png cat.png boy.jpg girl.jpg girl.png cat.jpg rabbit.jpg android-web/
+          cp -R letters reading android-web/
           mkdir -p android-web/assets/audio
           cp assets/audio/*.ogg assets/audio/LICENSE-KENNEY-CC0.txt android-web/assets/audio/
           cp -R assets/audio/letters android-web/assets/audio/
@@ -94,6 +102,9 @@ jobs:
           test -s android-web/version.json
           test -s android-web/themes.css
           test -s android-web/theme-manager.js
+          test -s android-web/smart-teacher.js
+          test -s android-web/qiraati-themes.css
+          test -s android-web/reading/index.html
           test -s android-web/letters/index.html
           test -s android-web/letters/script.js
           test -s android-web/letters/style.css
@@ -109,6 +120,7 @@ jobs:
           PY
           node --check android-web/character-rotation.js
           node --check android-web/theme-manager.js
+          node --check android-web/smart-teacher.js
           node --check android-web/progress.js
           node --check android-web/voice-preferences.js
           node --check android-web/education-enhancements.js
@@ -117,7 +129,7 @@ jobs:
           node --check android-web/letters/script.js
           python - <<'PY'
           import re, subprocess
-          for page in ("android-web/index.html", "android-web/qiraati.html", "android-web/games.html", "android-web/letters/index.html"):
+          for page in ("android-web/index.html", "android-web/qiraati.html", "android-web/games.html", "android-web/letters/index.html", "android-web/reading/index.html"):
               html = open(page, encoding="utf-8").read()
               scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, re.I)
               for number, source in enumerate(scripts, 1):
