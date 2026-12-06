@@ -27,6 +27,10 @@ style.textContent=`
 #lmTeacher button.lm-action.primary{background:#145b48;color:#fff}
 #lmTeacher button.lm-action[aria-pressed="true"]{background:#fff0c9;color:#654b0a}
 #lmTeacher button:focus-visible{outline:3px solid #e6a400;outline-offset:2px}
+#lmTeacher .lm-answer{display:flex;gap:7px;padding:0 12px 12px}
+#lmTeacher .lm-answer[hidden]{display:none}
+#lmTeacher .lm-answer input{flex:1;min-width:0;width:100%;border:1px solid #cde1d3;border-radius:12px;padding:10px;font:14px Tahoma,Arial;background:#fff;color:#183b35}
+
 @media(max-width:420px){#lmTeacher .lm-panel{width:min(320px,calc(100vw - 28px))}#lmTeacher .lm-launch{min-height:50px}}
 @media(prefers-reduced-motion:no-preference){#lmTeacher .lm-panel{animation:lmTeacherIn .2s ease-out}@keyframes lmTeacherIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 `;
@@ -37,7 +41,7 @@ host.innerHTML=`
  <section class="lm-panel" aria-label="لوحة المعلمة">
   <div class="lm-head"><img src="${avatar}" alt="المعلمة عائشة"><div><strong>المعلمة عائشة 🌸</strong><small>أرافقك في صفحات الرحلة</small></div></div>
   <div class="lm-message" id="lmTeacherMessage">مرحباً يا بطل! اضغط «اقرئي الصفحة» لأشرح لك ما يظهر أمامك.</div>
-  <div class="lm-status" id="lmTeacherStatus" role="status" aria-live="polite">القراءة الصوتية من أصوات جهازك، ولا تحتاج إلى اشتراك.</div>
+  <div class="lm-status" id="lmTeacherStatus" role="status" aria-live="polite">الاستماع يبدأ فقط عند الضغط على زر الميكروفون، وقد يتطلب إذناً واتصالاً بالإنترنت.</div>
   <div class="lm-controls">
    <button type="button" class="lm-action primary" id="lmTeacherRead">📖 اقرئي الصفحة</button>
    <button type="button" class="lm-action" id="lmTeacherAsk">❓ اختبريني</button>
@@ -45,6 +49,7 @@ host.innerHTML=`
    <button type="button" class="lm-action" id="lmTeacherAuto" aria-pressed="${autoRead}">🔁 القراءة التلقائية: ${autoRead?'مفعّلة':'متوقفة'}</button>
    <button type="button" class="lm-action" id="lmTeacherStop">⏹ إيقاف الصوت</button>
   </div>
+  <div class="lm-answer" id="lmTeacherAnswerArea" hidden><input id="lmTeacherAnswer" type="text" inputmode="text" autocomplete="off" placeholder="اكتب إجابتك هنا"><button type="button" class="lm-action primary" id="lmTeacherSubmit">إرسال</button></div>
  </section>
  <button type="button" class="lm-launch" id="lmTeacherToggle" aria-expanded="false"><img src="${avatar}" alt=""><span>المعلمة عائشة</span><span aria-hidden="true">💬</span></button>`;
 document.body.appendChild(host);
@@ -208,9 +213,17 @@ $('lmTeacherAuto').addEventListener('click',()=>{
  status(autoRead?'ستقرأ المعلمة المحتوى عند الانتقال بين الأنشطة.':'لن تقرأ تلقائياً؛ يمكنك تشغيل القراءة يدوياً.');
  if(autoRead)readPage(true);
 });
+function submitTypedAnswer(){
+ const field=$('lmTeacherAnswer'),answer=field.value.trim();
+ if(!answer){status('اكتب إجابتك أولاً.');field.focus();return;}
+ evaluateAnswer(answer);field.value='';
+}
+$('lmTeacherSubmit').addEventListener('click',submitTypedAnswer);
+$('lmTeacherAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')submitTypedAnswer();});
 $('lmTeacherListen').addEventListener('click',()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status('التعرّف على الكلام غير مدعوم في هذا المتصفح. يمكنك استخدام القراءة الصوتية.');return;}
+ if(!SR){$('lmTeacherAnswerArea').hidden=false;status('التعرّف الصوتي غير متاح هنا. يمكنك كتابة إجابتك في المربع.');return;}
+ $('lmTeacherAnswerArea').hidden=true;
  try{
   if(recognition)recognition.stop();
   recognition=new SR();recognition.lang='ar-SA';recognition.interimResults=false;recognition.maxAlternatives=1;
