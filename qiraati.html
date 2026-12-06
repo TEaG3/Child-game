@@ -6,8 +6,6 @@
 <title>قراءتي الجديدة – لعبة الحروف</title>
 <style>
 :root{--bg:#fff7e0;--card:#ffffff;--ink:#2b2350;--pri:#ff7a1a;--sec:#2bb3a3;--ok:#3cc45a;--bad:#ff5b5b;--sh:rgba(43,35,80,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a3a;--card:#2c2860;--ink:#fff4d6;--sh:rgba(0,0,0,.4)}}
-:root[data-theme="dark"]{--bg:#1d1a3a;--card:#2c2860;--ink:#fff4d6;--sh:rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Cairo','Tahoma',sans-serif;font-weight:600;text-align:center;overflow-x:hidden}
@@ -55,6 +53,7 @@ h1{font-size:1.5rem;margin:0;color:var(--pri)}
 .bub.now{background:var(--ok);color:#fff}
 :focus-visible{outline:4px solid var(--sec);outline-offset:3px}
 </style>
+<link rel="stylesheet" href="./qiraati-themes.css">
 </head>
 <body>
 <div id="app"></div>
@@ -306,6 +305,7 @@ function sTap(b){
 }
 home();
 </script>
+<script src="./theme-manager.js" defer></script>
 <script src="./smart-teacher.js" defer></script>
 </body>
 </html>
