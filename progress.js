@@ -286,7 +286,7 @@
     try {
       if (!('serviceWorker' in navigator) || !('caches' in window)) throw Error('المتصفح لا يدعم التخزين دون اتصال');
       await navigator.serviceWorker.ready;
-      const cache = await caches.open('little-muslim-v48');
+      const cache = await caches.open('little-muslim-v54');
       const files = [
         './', './index.html', './letters/index.html', './letters/style.css', './letters/script.js',
         './games.html', './qiraati.html', './progress.js', './education-enhancements.js',
@@ -294,7 +294,7 @@
         './assets/audio/click.ogg', './assets/audio/correct.ogg', './assets/audio/incorrect.ogg',
         './assets/audio/sparkle.ogg', './assets/audio/reward.ogg', './assets/audio/transition.ogg',
         './assets/audio/open.ogg', './assets/audio/select.ogg', './manifest.webmanifest', './version.json', './icon.svg',
-        './abdulhay.webp', './abdulmuhaimin.webp', './aisha.webp', './rabbit.png', './cat.png', './sw.js'
+        './abdulhay.webp', './abdulmuhaimin.webp', './aisha.webp', './rabbit.png', './cat.png', './boy.jpg', './girl.png', './girl.jpg', './rabbit.jpg', './cat.jpg', './themes.css', './theme-manager.js', './sw.js'
       ];
       const letterAudioKeys = [
         'alif','baa','taa','thaa','jeem','haa','khaa','daal','thaal','raa','zay','seen','sheen',
