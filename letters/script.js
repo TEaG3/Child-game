@@ -57,10 +57,23 @@ function speak(text){
  if(window.gameSoundEnabled===false)return Promise.resolve(false);
  return speakFallback(text);
 }
+function speakGeneratedWord(text,index){
+ if(window.gameSoundEnabled===false)return Promise.resolve(false);
+ const path='../assets/audio/words/'+currentId+'-'+String(index+1).padStart(2,'0')+'.mp3';
+ return new Promise(resolve=>{
+  const audio=new Audio(path);audio.preload='auto';
+  let fallbackStarted=false,settled=false;
+  const finish=value=>{if(settled)return;settled=true;resolve(value)};
+  const fallback=()=>{if(fallbackStarted)return;fallbackStarted=true;speakFallback(text).then(finish)};
+  audio.addEventListener('ended',()=>finish(true),{once:true});
+  audio.addEventListener('error',fallback,{once:true});
+  try{const p=audio.play();if(p&&p.catch)p.catch(fallback)}catch(_){fallback()}
+ });
+}
 function showPhase(n){['phase-intro','phase-words','phase-quiz'].forEach((id,i)=>$(id).classList.toggle('hidden',i!==n));$('phase-label').textContent='المرحلة '+(n+1)+' من 3';$('phase-progress').style.width=((n+1)*33.33)+'%';}
 function startLesson(id){currentId=id;const d=lettersData.find(x=>x[0]===id);if(!d)return;$('selection-screen').classList.remove('active');$('lesson-screen').classList.add('active');$('celebration-screen').classList.add('hidden');$('big-letter').textContent=d[1];$('letter-name-display').textContent=d[2];document.querySelectorAll('.current-letter-text').forEach(e=>e.textContent=d[2]);$('quiz-feedback').textContent='';showPhase(0);playLetterRecording('names',d[1],'حرف '+d[2]);}
 function card(word,emoji,click){const b=document.createElement('button');b.className='item-card';b.type='button';b.innerHTML='<span class="picture" aria-hidden="true">'+emoji+'</span><p></p>';b.querySelector('p').textContent=word;b.addEventListener('click',click);return b;}
-function setupWords(){const d=lettersData.find(x=>x[0]===currentId);const c=$('words-container');c.innerHTML='';d[3].forEach(([w,e])=>c.appendChild(card(w,e,()=>speak(w))));showPhase(1);speak('كلمات تبدأ بحرف '+d[2]);}
+function setupWords(){const d=lettersData.find(x=>x[0]===currentId);const c=$('words-container');c.innerHTML='';d[3].forEach(([w,e],i)=>c.appendChild(card(w,e,()=>speakGeneratedWord(w,i))));showPhase(1);speak('كلمات تبدأ بحرف '+d[2]);}
 function setupQuiz(){const d=lettersData.find(x=>x[0]===currentId);const correct=d[3][0];const opts=[{word:correct[0],emoji:correct[1],ok:true},...[[d[4][0],d[4][1]],[d[4][2],d[4][3]]].map(x=>({word:x[0],emoji:x[1],ok:false}))];opts.sort(()=>Math.random()-.5);const c=$('quiz-options');c.replaceChildren();$('quiz-feedback').textContent='';opts.forEach(o=>c.appendChild(card(o.word,o.emoji,function(){if(o.ok){this.classList.add('correct-choice');c.querySelectorAll('button').forEach(b=>b.disabled=true);$('quiz-feedback').textContent='إجابة رائعة! أحسنت ⭐';if(typeof window.recordLetterProgress==='function')window.recordLetterProgress(d[0]);setTimeout(()=>$('celebration-screen').classList.remove('hidden'),500);speak('أحسنت! إجابة صحيحة');}else{this.classList.add('wrong-choice');$('quiz-feedback').textContent='حاول مرة أخرى، أنت تستطيع!';speak('حاول مرة أخرى');setTimeout(()=>this.classList.remove('wrong-choice'),500);}})));showPhase(2);speak('أي صورة تبدأ بحرف '+d[2]+'؟');}
 function back(){if(window.speechSynthesis)window.speechSynthesis.cancel();$('celebration-screen').classList.add('hidden');$('lesson-screen').classList.remove('active');$('selection-screen').classList.add('active');}
 function nextLetter(){const i=lettersData.findIndex(x=>x[0]===currentId);const d=lettersData[(i+1)%lettersData.length];startLesson(d[0]);}
