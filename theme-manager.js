@@ -11,7 +11,10 @@ try{const saved=localStorage.getItem(KEY);if(themes.some(t=>t.id===saved))select
 function ensureButton(){
  if(document.querySelector('[data-theme-toggle]'))return;
  const header=document.querySelector('header');if(!header)return;
- const btn=document.createElement('button');btn.type='button';btn.className='theme-toggle';btn.setAttribute('data-theme-toggle','');btn.textContent='🎨';header.appendChild(btn);
+ const theme=themes.find(t=>t.id===selected)||themes[0];
+ const btn=document.createElement('button');btn.type='button';btn.className='theme-toggle';btn.setAttribute('data-theme-toggle','');
+ btn.textContent=theme.icon;btn.title='المظهر الحالي: '+theme.name+' — اضغط للتغيير';btn.setAttribute('aria-label','المظهر الحالي '+theme.name+'، اضغط للتغيير');
+ header.appendChild(btn);
 }
 function apply(){
  const theme=themes.find(t=>t.id===selected)||themes[0];
