@@ -1,15 +1,15 @@
 {
-  "model": "gemini-3.8-flash-tts",
+  "model": "gemini-3.8-flash-lite-tts",
   "voice": "Sulafat",
   "batch": "all",
   "selected_count": 176,
-  "generated_this_run": 16,
-  "already_complete": 0,
-  "completed_in_state": 16,
+  "generated_this_run": 10,
+  "already_complete": 16,
+  "completed_in_state": 26,
   "total_library_files": 176,
   "complete": false,
   "failure": {
-    "key": "letter-sound:thaa",
-    "message": "Gemini API HTTP 429: Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 18h21m5s or upgrade your tier at https://ai.dev/rate-limit."
+    "key": "letter-sound:haa",
+    "message": "Gemini API HTTP 429: Rate limit exceeded for model gemini-3.8-flash-lite-tts (limit: 10 requests per day on Free Tier). Please retry in 18h9m57s or upgrade your tier at https://ai.dev/rate-limit."
   }
 }
