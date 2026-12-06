@@ -119,12 +119,12 @@ function normalizeArabic(value){
 function lessonContext(){
  const scope=currentScope();
  const text=clean(scope.innerText||scope.textContent||'');
- const readWord=scope.querySelector('#readWord,.read-word,[data-current-word]');
+ const readWord=scope.querySelector('#readWord,.read-word,.word,[data-current-word]');
  const math=scope.querySelector('#mathQuestion,.math-question,[data-math-question]');
  const islam=scope.querySelector('#islamText,.dua,[data-dua]');
  const bigLetter=scope.querySelector('#big-letter,#chosenLetter,.big-letter,.letter-card .big');
  const letterName=scope.querySelector('#letter-name-display,.current-letter-text');
- const options=[...scope.querySelectorAll('#readChoices button,#mathChoices button,#quiz-options button,#choices button,.choices button,.opts button,[data-answer-option]')]
+ const options=[...scope.querySelectorAll('#readChoices button,#mathChoices button,#quiz-options button,#choices button,.choices button,.opts button,.wc,[data-answer-option]')]
   .filter(visible).map(b=>clean(b.innerText||b.textContent)).filter(Boolean);
  let kind='general', expected='', question='', explanation='';
  if(math){
@@ -138,8 +138,11 @@ function lessonContext(){
  }else if(islam){
   kind='islam';expected=clean(islam.textContent);question='ردد هذا الذكر بعدي: '+expected;explanation='استمع إلى الذكر وحاول ترديده بهدوء.';
  }else if(letterName||bigLetter){
-  kind='letter';expected=clean((letterName&&letterName.textContent)||(bigLetter&&bigLetter.textContent));
-  question=letterName?'ما اسم هذا الحرف؟':'ما الحرف الذي تراه أمامك؟';explanation='انظر إلى الحرف وحاول أن تقول اسمه.';
+  kind='letter';
+  const glyph=clean((bigLetter&&bigLetter.textContent)||'');
+  const letterNames={'ا':'ألف','أ':'ألف','إ':'ألف','آ':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','ة':'تاء مربوطة','و':'واو','ي':'ياء','ى':'ألف مقصورة'};
+  expected=clean((letterName&&letterName.textContent)||letterNames[glyph]||glyph);
+  question='ما اسم هذا الحرف؟';explanation='انظر إلى الحرف وحاول أن تقول اسمه.';
  }else if(options.length){
   kind='choice';question='انظر إلى الاختيارات، ثم أخبرني أي إجابة تراها صحيحة.';explanation='فكر جيداً قبل الإجابة.';
  }
@@ -158,8 +161,9 @@ function evaluateAnswer(answer){
  if(lesson.expected){
   known=true;const expected=normalizeArabic(lesson.expected);
   if(lesson.kind==='math'){
-   const digits=spoken.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-   correct=digits.match(/\d+/)?.[0]===lesson.expected;
+   const numberWords={'صفر':'0','واحد':'1','واحدة':'1','اثنان':'2','اثنين':'2','اثنتان':'2','ثلاثة':'3','ثلاث':'3','اربعة':'4','أربعة':'4','اربعه':'4','خمسة':'5','خمس':'5','ستة':'6','ست':'6','سبعة':'7','سبع':'7','ثمانية':'8','ثمان':'8','تسعة':'9','تسع':'9','عشرة':'10'};
+   const spokenNumber=numberWords[spoken.trim()]||spoken.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).match(/\d+/)?.[0];
+   correct=spokenNumber===lesson.expected;
   }else{
    correct=a===expected||a.includes(expected)||expected.includes(a);
   }
