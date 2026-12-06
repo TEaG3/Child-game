@@ -1,0 +1,57 @@
+name: Generate Arabic Narration Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      narration_text:
+        description: "النص العربي المطلوب تحويله إلى صوت (مقطع واحد)"
+        required: true
+        type: string
+      output_filename:
+        description: "اسم الملف دون الامتداد، مثل teacher-opening"
+        required: true
+        default: "teacher-opening"
+        type: string
+      voice:
+        description: "الصوت الأساسي"
+        required: true
+        default: "Algieba"
+        type: choice
+        options:
+          - Algieba
+          - Aoede
+          - Callirrhoe
+          - Kore
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate one narration file
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate one WAV file
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NARRATION_TEXT: ${{ inputs.narration_text }}
+          OUTPUT_FILENAME: ${{ inputs.output_filename }}
+          TTS_VOICE: ${{ inputs.voice }}
+        run: python scripts/generate_gemini_tts.py
+
+      - name: Upload WAV and transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: arabic-narration-${{ inputs.output_filename }}
+          path: generated-audio/
+          if-no-files-found: error
+          retention-days: 30
