@@ -1,6 +1,6 @@
 {
   "name": "little-muslim-child-game",
-  "version": "1.2.10",
+  "version": "1.2.12",
   "private": true,
   "description": "رحلة المسلم الصغير - offline-first educational PWA and Android app",
   "scripts": {
