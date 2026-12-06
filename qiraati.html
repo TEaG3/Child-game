@@ -118,17 +118,62 @@ function home(){
   LET.map(l=>{const s=save[l]||0;return `<button class="tile" onclick="lesson('${l}')"><b>${SHAPES[l]||l}</b><small>${s?'⭐'.repeat(s):'☆☆☆'}</small></button>`}).join('')+`</div>`;
 }
 
-function lesson(l){
-  const w=D[l];
-  $.innerHTML=head(true)+`<p class="big" role="button" tabindex="0" aria-label="تشغيل اسم الحرف" onclick="playLetterAudio('names','${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playLetterAudio('names','${l}')}">${SHAPES[l]||l}</p>
-  <div class="forms"><span>${l}</span><span>${l}ـ</span><span>ـ${l}ـ</span><span>ـ${l}</span></div>
-  <div class="words" aria-label="تسجيلات الحرف"><button class="btn alt" type="button" onclick="playLetterAudio('names','${l}')">🔊 اسم الحرف</button><button class="btn alt" type="button" onclick="playLetterAudio('sounds','${l}')">🔉 صوت الحرف</button></div>
-  <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p>
-  <div class="words">${w.map(x=>`<button class="wc" onclick="say('${x[0]}')"><i>${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
-  <button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button>`;
-  playLetterAudio('names',l);
+const MAKHRAJ={
+'أ':'الهمزة: من أقصى الحلق، وهي صوت حنجري.',
+'ب':'من انطباق الشفتين.',
+'ت':'من طرف اللسان مع أصول الثنايا العليا.',
+'ث':'من طرف اللسان مع أطراف الثنايا العليا، ويظهر طرف اللسان قليلاً.',
+'ج':'من وسط اللسان مع ما يحاذيه من الحنك الأعلى.',
+'ح':'من وسط الحلق.',
+'خ':'من أدنى الحلق، أقرب إلى الفم.',
+'د':'من طرف اللسان مع أصول الثنايا العليا.',
+'ذ':'من طرف اللسان مع أطراف الثنايا العليا، ويظهر طرف اللسان قليلاً.',
+'ر':'من طرف اللسان قريباً من لثة الثنايا العليا.',
+'ز':'من طرف اللسان مع ما بين الثنايا العليا والسفلى.',
+'س':'من طرف اللسان مع ما بين الثنايا العليا والسفلى.',
+'ش':'من وسط اللسان مع ما يحاذيه من الحنك الأعلى.',
+'ص':'من طرف اللسان مع ما بين الثنايا، مع استعلاء وإطباق.',
+'ض':'من إحدى حافتي اللسان أو كلتيهما مع الأضراس العليا.',
+'ط':'من طرف اللسان مع أصول الثنايا العليا، مع استعلاء وإطباق.',
+'ظ':'من طرف اللسان مع أطراف الثنايا العليا، مع استعلاء وإطباق.',
+'ع':'من وسط الحلق.',
+'غ':'من أدنى الحلق، أقرب إلى الفم.',
+'ف':'من باطن الشفة السفلى مع أطراف الثنايا العليا.',
+'ق':'من أقصى اللسان مع ما يحاذيه من الحنك الأعلى.',
+'ك':'من أقصى اللسان أسفل مخرج القاف قليلاً.',
+'ل':'من حافة اللسان إلى طرفه مع ما يحاذيها من لثة الأسنان العليا.',
+'م':'من انطباق الشفتين، ويصاحبها غنة من الخيشوم.',
+'ن':'من طرف اللسان مع لثة الثنايا العليا، ويصاحبها غنة من الخيشوم.',
+'ه':'من أقصى الحلق.',
+'و':'إذا كانت حرفاً متحركاً فمن انضمام الشفتين، وإذا كانت واواً مدية فمن الجوف.',
+'ي':'إذا كانت حرفاً متحركاً فمن وسط اللسان، وإذا كانت ياءً مدية فمن الجوف.'
+};
+function playVowel(l,mark){
+ const text=mark==='ْ'?'أَ'+l+'ْ':l+mark;
+ say(text);
 }
-
+function playMadd(l,kind){
+ const text=kind==='ا'?l+'َا':kind==='و'?l+'ُو':l+'ِي';
+ say(text);
+}
+function lesson(l){
+ const w=D[l];
+ const marks=[['َ','الفتحة','صوت قصير مفتوح'],['ُ','الضمة','صوت قصير مع تدوير الشفتين'],['ِ','الكسرة','صوت قصير مع انخفاض الفك وارتفاع مقدمة اللسان'],['ْ','السكون','الحرف بلا حركة، ويُسمع مع ما قبله']];
+ $.innerHTML=head(true)+`<p class="big" role="button" tabindex="0" aria-label="تشغيل اسم الحرف" onclick="playLetterAudio('names','${l}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playLetterAudio('names','${l}')}">${SHAPES[l]||l}</p>
+ <div class="forms"><span>${l}</span><span>${l}ـ</span><span>ـ${l}ـ</span><span>ـ${l}</span></div>
+ <div class="words"><button class="btn alt" type="button" onclick="playLetterAudio('names','${l}')">🔊 اسم الحرف</button><button class="btn alt" type="button" onclick="playLetterAudio('sounds','${l}')">🔉 صوت الحرف</button></div>
+ <h2 class="q">الحركات القصيرة والسكون</h2>
+ <div class="opts">${marks.map(([m,note,desc])=>`<button class="wc L" type="button" onclick="playVowel('${l}','${m}')"><i>${l}${m}</i><strong>${note}</strong><small>${desc}</small><span>▶ استمع</span></button>`).join('')}</div>
+ <h2 class="q">الشدة</h2><button class="wc L" type="button" onclick="say('${l}َّ')"><i>${l}ّ</i><strong>الشدة</strong><small>حرفان متماثلان: الأول ساكن والثاني متحرك</small> ▶ استمع</button>
+ <h2 class="q">المدود</h2><div class="opts">
+ <button class="wc L" type="button" onclick="playMadd('${l}','ا')"><i>${l}َا</i><strong>مد بالألف</strong><small>بعد الفتحة</small> ▶</button>
+ <button class="wc L" type="button" onclick="playMadd('${l}','و')"><i>${l}ُو</i><strong>مد بالواو</strong><small>بعد الضمة</small> ▶</button>
+ <button class="wc L" type="button" onclick="playMadd('${l}','ي')"><i>${l}ِي</i><strong>مد بالياء</strong><small>بعد الكسرة</small> ▶</button></div>
+ <h2 class="q">مخرج الحرف</h2><p class="wc" style="display:block;max-width:620px;margin:8px auto;font-size:1.1rem;line-height:1.8">${MAKHRAJ[l]||'يُراجع مخرج الحرف مع المعلم'}</p>
+ <p class="q">اضغط على كل صورة لتسمع الكلمة 🔊</p><div class="words">${w.map(x=>`<button class="wc" onclick="say('${x[0]}')"><i>${x[1]}</i><em>${x[0][0]}</em>${x[0].slice(1)}</button>`).join('')}</div>
+ <button class="btn" onclick="play('${l}')">🎮 هيا نلعب!</button>`;
+ playLetterAudio('names',l);
+}
 let G;
 function play(l){G={l,i:0,score:0,first:true};round()}
 function round(){
@@ -176,7 +221,12 @@ function end(sc,key,again){
 const VW=['َ','ُ','ِ'],VL=['َا','ُو','ِي'];
 let H;
 function vStart(){
-  $.innerHTML=head(true)+`<p class="q">الفتحة <b style="font-size:2.4rem;color:var(--pri)">بَ</b> &nbsp; الضمة <b style="font-size:2.4rem;color:var(--pri)">بُ</b> &nbsp; الكسرة <b style="font-size:2.4rem;color:var(--pri)">بِ</b></p><p class="q">والمدود: <b style="font-size:2.4rem;color:var(--pri)">بَا &nbsp; بُو &nbsp; بِي</b></p><p class="q">اضغط على كل مقطع لتسمعه 👇</p><div class="opts">${[...VW,...VL].map(v=>`<button class="wc L" onclick="say('ب'+'${v}')">ب${v}</button>`).join('')}</div><button class="btn" onclick="vPlay()">🎮 هيا نلعب!</button>`;
+ $.innerHTML=head(true)+`<h2 class="q">تعلّم الحركات مع جميع الحروف</h2>
+ <p class="q">اختر حرفاً لتسمع الفتحة والضمة والكسرة والسكون والشدة والمدود مع بيان مخرجه</p>
+ <div class="grid">${LET.map(l=>`<button class="tile" onclick="lesson('${l}')"><b>${l}</b><small>َ ُ ِ ْ</small></button>`).join('')}</div>
+ <h2 class="q">مثال سريع على حرف الباء</h2>
+ <div class="opts">${[['بَ','فتحة'],['بُ','ضمة'],['بِ','كسرة'],['أَبْ','سكون'],['بَّ','شدة'],['بَا','مد ألف'],['بُو','مد واو'],['بِي','مد ياء']].map(([t,n])=>`<button class="wc L" onclick="say('${t}')"><i>${t}</i><small>${n}</small> ▶</button>`).join('')}</div>
+ <button class="btn" onclick="vPlay()">🎮 اختبر الحركات</button>`;
 }
 function vPlay(){H={i:0,sc:0};vRound()}
 function vRound(){
