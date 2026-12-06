@@ -147,13 +147,15 @@ function playAlphabetAudio(kind,button){
  $('letterVoiceStatus').textContent='جارٍ تشغيل '+(kind==='name'?'اسم الحرف: ':'كلمة المثال: ')+phrase;
  if(button)animateButton(button);
  if(kind==='sound'){
-  if(typeof window.speakArabicText!=='function'){
-   $('letterVoiceStatus').textContent='ميزة نطق الكلمات غير متاحة في هذا المتصفح.';
-   return;
-  }
-  Promise.resolve(window.speakArabicText(phrase,0.78)).then(ok=>{
-   $('letterVoiceStatus').textContent=ok?'تم نطق كلمة المثال: '+phrase:'تعذر نطق الكلمة. تحقق من إعدادات الصوت في الجهاز.';
-  }).catch(()=>{$('letterVoiceStatus').textContent='تعذر تشغيل نطق الكلمة.';});
+  AudioManager.play('sounds',key,()=>{
+   if(typeof window.speakArabicText!=='function'){
+    $('letterVoiceStatus').textContent='التسجيل غير متاح ولا يوجد نطق آلي في هذا الجهاز.';
+    return;
+   }
+   Promise.resolve(window.speakArabicText(phrase,0.78)).then(ok=>{
+    $('letterVoiceStatus').textContent=ok?'تعذر التسجيل؛ استُخدم النطق الآلي لكلمة المثال: '+phrase:'تعذر تشغيل التسجيل والنطق الآلي.';
+   }).catch(()=>{$('letterVoiceStatus').textContent='تعذر تشغيل صوت كلمة المثال.';});
+  });
   return;
  }
  AudioManager.play('names',key,()=>{
