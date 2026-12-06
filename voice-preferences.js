@@ -151,7 +151,16 @@
         const dua = (document.getElementById('islamText') ? document.getElementById('islamText').textContent : null);
 
         if (dua && dua.trim()) {
-          speakArabicText(dua, 0.8);
+          const audioPath = speakIslamBtn.dataset.audioSrc;
+          if (audioPath) {
+            const audio = new Audio(audioPath);
+            audio.preload = 'auto';
+            audio.addEventListener('error', () => speakArabicText(dua, 0.8), { once: true });
+            const playback = audio.play();
+            if (playback && playback.catch) playback.catch(() => speakArabicText(dua, 0.8));
+          } else {
+            speakArabicText(dua, 0.8);
+          }
         }
       };
     }

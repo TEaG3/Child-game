@@ -252,7 +252,7 @@ const islamItems=[
 ['التكبير','اللَّهُ أَكْبَرُ','نذكر أن الله أعظم من كل شيء.','ذكر مشروع']
 ];
 const deeds=['أساعد في ترتيب البيت.','أشارك ألعابي وأكون لطيفاً.','أقول الصدق حتى عندما أخطئ.','أحافظ على نظافة المكان.','أستمع باحترام عندما يتحدث الآخرون.','أشكر من يقدم لي المساعدة.'];let ii=0;
-function showIslam(){let x=islamItems[ii%islamItems.length];$('islamType').textContent=x[0]+' • '+(ii+1)+'/'+islamItems.length;$('islamText').textContent=x[1];$('islamExplain').textContent=x[2]+' — '+x[3];$('speakIslam').disabled=false;$('speakIslam').textContent='🔊 استمع إلى الذكر'}
+function showIslam(){let x=islamItems[ii%islamItems.length];$('islamType').textContent=x[0]+' • '+(ii+1)+'/'+islamItems.length;$('islamText').textContent=x[1];$('islamExplain').textContent=x[2]+' — '+x[3];$('speakIslam').dataset.audioSrc='./assets/audio/adhkar/adhkar-'+String(ii+1).padStart(2,'0')+'.mp3';$('speakIslam').disabled=false;$('speakIslam').textContent='🔊 استمع إلى الذكر'}
 $('nextIslam').onclick=()=>{ii=(ii+1)%islamItems.length;showIslam();reward()};$('prevIslam').onclick=()=>{ii=(ii-1+islamItems.length)%islamItems.length;showIslam()};$('speakIslam').onclick=()=>{const text=$('islamText').textContent;if(typeof window.speakArabicText==='function')window.speakArabicText(text,.82);else if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.82;speechSynthesis.speak(u)}};$('newDeed').onclick=()=>{$('goodDeed').textContent=deeds[Math.floor(Math.random()*deeds.length)];tone(700)};showIslam();
 const pad=$('drawPad'),ctx=pad.getContext('2d');
 let drawing=false,strokeCount=0;
