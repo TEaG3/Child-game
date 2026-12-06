@@ -99,6 +99,14 @@ jobs:
           test -s android-web/letters/style.css
           test -s android-web/assets/audio/letters/names/alif.mp3
           test -s android-web/assets/audio/letters/sounds/alif.mp3
+          python - <<'PY'
+          from pathlib import Path
+          names = list(Path('android-web/assets/audio/letters/names').glob('*.mp3'))
+          sounds = list(Path('android-web/assets/audio/letters/sounds').glob('*.mp3'))
+          assert len(names) == 28, f'Expected 28 recorded letter names, found {len(names)}'
+          assert len(sounds) == 28, f'Expected 28 recorded letter sounds, found {len(sounds)}'
+          print('Verified all 56 recorded Arabic letter audio files.')
+          PY
           node --check android-web/character-rotation.js
           node --check android-web/theme-manager.js
           node --check android-web/progress.js
