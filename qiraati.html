@@ -133,17 +133,8 @@ function flipVoice(){
 function unitProgress(u){const done=u.letters.filter(l=>(save[l]||0)>0).length;return{done,total:u.letters.length}}
 
 function home(){
-  let html=head(false)+`<a class="btn alt" href="./index.html" style="display:inline-block;text-decoration:none">↩ العودة إلى المنصة</a><div><button class="btn alt" onclick="vStart()">🔊 المدود والحركات ${'⭐'.repeat(save.v||0)}</button><button class="btn alt" onclick="sStart()">🧩 رتّب المقاطع ${'⭐'.repeat(save.s||0)}</button></div><p class="q">اختر وحدة من الكتاب، ثم حرفاً لتتعلمه وتلعب! 🎮</p>`;
-  const units=window.CURRICULUM?CURRICULUM.UNITS:null;
-  if(units){
-    html+=units.map(u=>{
-      const p=unitProgress(u),pct=Math.round(p.done/p.total*100);
-      return `<section class="unit" aria-labelledby="h-${u.id}"><h2 id="h-${u.id}">الوحدة: ${u.title}</h2><div class="meta">صفحات ${u.pages} · ${p.done} من ${p.total} حروف</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="grid">${u.letters.map(l=>{const s=save[l]||0;return `<button class="tile" onclick="lesson('${l}')" aria-label="حرف ${l}"><b>${SHAPES[l]||l}</b><small>${s?'⭐'.repeat(s):'☆☆☆'}</small></button>`}).join('')}</div></section>`;
-    }).join('');
-  }else{
-    html+=`<div class="grid">`+LET.map(l=>{const s=save[l]||0;return `<button class="tile" onclick="lesson('${l}')"><b>${SHAPES[l]||l}</b><small>${s?'⭐'.repeat(s):'☆☆☆'}</small></button>`}).join('')+`</div>`;
-  }
-  $.innerHTML=html;
+  $.innerHTML=head(false)+`<a class="btn alt" href="./index.html" style="display:inline-block;text-decoration:none">↩ العودة إلى المنصة</a><div><button class="btn alt" onclick="vStart()">🔊 المدود والحركات ${'⭐'.repeat(save.v||0)}</button><button class="btn alt" onclick="sStart()">🧩 رتّب المقاطع ${'⭐'.repeat(save.s||0)}</button></div><p class="q">أو اضغط على حرف لتتعلمه وتلعب! 🎮</p><div class="grid">`+
+  LET.map(l=>{const s=save[l]||0;return `<button class="tile" onclick="lesson('${l}')"><b>${SHAPES[l]||l}</b><small>${s?'⭐'.repeat(s):'☆☆☆'}</small></button>`}).join('')+`</div>`;
 }
 
 const MAKHRAJ={
