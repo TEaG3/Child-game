@@ -168,9 +168,6 @@ function evaluateAnswer(answer){
    correct=a===expected||a.includes(expected)||expected.includes(a);
   }
  }
- if(lesson.kind==='choice'&&lesson.options.length){
-  known=true;correct=lesson.options.some(option=>{const n=normalizeArabic(option);return n&&(a===n||a.includes(n)||n.includes(a));});
- }
  if(!known){
   say('أحسنت يا بطل على المشاركة! سمعت إجابتك: '+spoken+'. دعنا نراجع الدرس معاً ونحاول مرة أخرى.');
  }else if(correct){
