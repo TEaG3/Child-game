@@ -53,7 +53,11 @@ def main() -> int:
     text = os.environ.get("NARRATION_TEXT", "").strip()
     filename = os.environ.get("OUTPUT_FILENAME", "arabic-narration").strip()
     voice = os.environ.get("TTS_VOICE", "Algieba").strip()
+    free_tier_confirmed = os.environ.get("CONFIRM_FREE_TIER", "").lower() == "true"
 
+    if not free_tier_confirmed:
+        print("Generation stopped: confirm that the API key belongs to a Free Tier project with billing disabled.", file=sys.stderr)
+        return 2
     if not api_key:
         print("Missing GitHub Actions secret: GEMINI_API_KEY", file=sys.stderr)
         return 2

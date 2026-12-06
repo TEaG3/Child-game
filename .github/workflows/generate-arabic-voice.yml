@@ -12,6 +12,11 @@ on:
         required: true
         default: "teacher-opening"
         type: string
+      confirm_free_tier:
+        description: "أؤكد أن المفتاح تابع لمشروع Free Tier وأن الفوترة غير مفعّلة"
+        required: true
+        default: false
+        type: boolean
       voice:
         description: "الصوت الأساسي"
         required: true
@@ -46,6 +51,7 @@ jobs:
           NARRATION_TEXT: ${{ inputs.narration_text }}
           OUTPUT_FILENAME: ${{ inputs.output_filename }}
           TTS_VOICE: ${{ inputs.voice }}
+          CONFIRM_FREE_TIER: ${{ inputs.confirm_free_tier }}
         run: python scripts/generate_gemini_tts.py
 
       - name: Upload WAV and transcript
