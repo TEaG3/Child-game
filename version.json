@@ -1,10 +1,12 @@
 {
-  "version": "1.2.16",
+  "version": "1.2.17",
   "releaseDate": "2026-12-06",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v57",
+  "cacheVersion": "little-muslim-v58",
   "features": [
+    "Four-theme selector is available consistently on home, games, reading, letters and Qiraati",
+    "Interactive teacher asks lesson-aware questions and gives spoken feedback to child answers",
     "Integrated page-aware Arabic smart teacher with spoken page guidance and optional voice input",
     "Removed the duplicate legacy day/night button; the four-theme selector is the single theme control",
     "Qiraati Arabic letter lessons and interactive picture-word games",
