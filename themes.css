@@ -1,0 +1,31 @@
+/* Shared color themes for the learning home, games and Qiraati. */
+:root{color-scheme:light;--theme-page:#f4f8f5;--theme-surface:#ffffff;--theme-text:#183b35;--theme-muted:#5e756b;--theme-header:#145b48;--theme-accent:#145b48;--theme-soft:#e8f4ec;--theme-border:#dce9df}
+html[data-theme="morning"]{color-scheme:light;--theme-page:linear-gradient(160deg,#f7fbff,#fff 58%,#f2f7f4);--theme-surface:#fff;--theme-text:#183b35;--theme-muted:#60776e;--theme-header:#145b48;--theme-accent:#145b48;--theme-soft:#e8f4ec;--theme-border:#e1ebe4}
+html[data-theme="night"]{color-scheme:dark;--theme-page:linear-gradient(160deg,#101820,#17232d 55%,#111b25);--theme-surface:#202d38;--theme-text:#f1f5f7;--theme-muted:#c0ccd3;--theme-header:#101820;--theme-accent:#8ed8b1;--theme-soft:#2b3d48;--theme-border:#43535e}
+html[data-theme="beige"]{color-scheme:light;--theme-page:linear-gradient(160deg,#f4ead7,#eee1cb 55%,#f8f1e5);--theme-surface:#fff9ed;--theme-text:#493b2d;--theme-muted:#786957;--theme-header:#796044;--theme-accent:#765b3e;--theme-soft:#efe2cc;--theme-border:#dfcfb7}
+html[data-theme="mint"]{color-scheme:light;--theme-page:linear-gradient(160deg,#e4f8ed,#d9f1e3 55%,#f1fbf4);--theme-surface:#f8fff9;--theme-text:#174637;--theme-muted:#527565;--theme-header:#17664c;--theme-accent:#17664c;--theme-soft:#d9f2e3;--theme-border:#c7e6d2}
+html[data-theme] body{background:var(--theme-page)!important;color:var(--theme-text)!important}
+html[data-theme] header{background:var(--theme-header)!important;color:#fff!important}
+html[data-theme] .hero,html[data-theme] .progress,html[data-theme] .panel,html[data-theme] .coach-box,html[data-theme] .world,html[data-theme] .result{background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+html[data-theme] .hero{background:linear-gradient(120deg,var(--theme-surface),var(--theme-soft))!important}
+html[data-theme] .coach-bubble,html[data-theme] .coachTxt{background:var(--theme-soft)!important;color:var(--theme-text)!important}
+html[data-theme] .tile,html[data-theme] .category-card{color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+html[data-theme] .tile small,html[data-theme] .category-card small,html[data-theme] .hint,html[data-theme] .hero p,html[data-theme] .section-title small,html[data-theme] footer{color:var(--theme-muted)!important}
+html[data-theme] .back,html[data-theme] .pill,html[data-theme] .choice,html[data-theme] .letter,html[data-theme] .lv{background:var(--theme-soft)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+html[data-theme] .prompt,html[data-theme] canvas{background:var(--theme-soft)!important;color:var(--theme-text)!important;border-color:var(--theme-border)!important}
+html[data-theme] .stat{background:var(--theme-soft)!important;color:var(--theme-text)!important}
+html[data-theme] .front{background:linear-gradient(145deg,var(--theme-accent),var(--theme-header))!important;color:#fff!important}
+html[data-theme] .backface{background:var(--theme-soft)!important;color:var(--theme-text)!important}
+html[data-theme] .meter,html[data-theme] .bar,html[data-theme] .prog{background:var(--theme-border)!important}
+html[data-theme] .owl,html[data-theme] h1,html[data-theme] h2{color:var(--theme-accent)}
+html[data-theme] .tile{background:var(--theme-soft)}
+html[data-theme="night"] .t1,html[data-theme="night"] .t2,html[data-theme="night"] .t3,html[data-theme="night"] .t4,html[data-theme="night"] .t5,html[data-theme="night"] .t6,html[data-theme="night"] .education-card,html[data-theme="night"] .games-card{background:#2b3b46!important}
+html[data-theme="beige"] .t1,html[data-theme="beige"] .t2,html[data-theme="beige"] .t3,html[data-theme="beige"] .t4,html[data-theme="beige"] .t5,html[data-theme="beige"] .t6,html[data-theme="beige"] .education-card,html[data-theme="beige"] .games-card{background:#f0e5d3!important}
+html[data-theme="mint"] .t1,html[data-theme="mint"] .t2,html[data-theme="mint"] .t3,html[data-theme="mint"] .t4,html[data-theme="mint"] .t5,html[data-theme="mint"] .t6,html[data-theme="mint"] .education-card,html[data-theme="mint"] .games-card{background:#e2f5e8!important}
+html[data-theme="night"] .big,html[data-theme="night"] .read-word,html[data-theme="night"] .dua,html[data-theme="night"] h1,html[data-theme="night"] h2,html[data-theme="night"] .ttl,html[data-theme="night"] .coach-name{color:#f1f5f7!important}
+html[data-theme="night"] .brand small{color:#d4e4dc!important}
+html[data-theme="night"] .bar span,html[data-theme="night"] .meter i,html[data-theme="night"] .prog i{filter:saturate(.85) brightness(1.12)}
+html[data-theme="night"] .pill,html[data-theme="night"] .forms span,html[data-theme="night"] .tile{background:var(--theme-surface)!important;color:var(--theme-text)!important}
+.theme-toggle{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@media(min-width:960px){.theme-toggle{padding-inline:14px;border-radius:14px;width:auto}}
+@media(prefers-reduced-motion:reduce){html[data-theme] *{transition:none!important}}

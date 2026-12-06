@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#145b48"><meta name="description" content="رحلة المسلم الصغير: تعلم الحروف والقراءة والكتابة والحساب والقيم الإسلامية باللعب">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحلة المسلم الصغير">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./themes.css"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>رحلة المسلم الصغير | نتعلم ونمرح</title>
 <style>
 :root{--green:#145b48;--mint:#dff7e9;--gold:#ffc857;--ink:#183b35;--pink:#ffe2eb;--blue:#dff1ff;--cream:#fffaf0;--shadow:0 12px 32px #164b3920}
@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,.tile:focus-v
 
 </style></head>
 <body>
-<header><div class="brand"><span class="moon">🌙</span><div><h1>رحلة المسلم الصغير</h1><small>نتعلّم، نلعب، ونكبر بالعلم والأخلاق</small></div></div><div class="top-actions"><button class="round" id="soundBtn" aria-label="تشغيل الصوت">🔊</button><button class="round" id="homeBtn" aria-label="الرئيسية">⌂</button><a class="download-app" href="https://github.com/TEaG3/Child-game/releases/download/android-latest/app-debug.apk" aria-label="تحميل تطبيق أندرويد">⬇ تحميل التطبيق</a></div></header>
+<header><div class="brand"><span class="moon">🌙</span><div><h1>رحلة المسلم الصغير</h1><small>نتعلّم، نلعب، ونكبر بالعلم والأخلاق</small></div></div><div class="top-actions"><button class="round" id="soundBtn" aria-label="تشغيل الصوت">🔊</button><button class="round theme-toggle" type="button" data-theme-toggle aria-label="تغيير المظهر">🎨</button><button class="round" id="homeBtn" aria-label="الرئيسية">⌂</button><a class="download-app" href="https://github.com/TEaG3/Child-game/releases/download/android-latest/app-debug.apk" aria-label="تحميل تطبيق أندرويد">⬇ تحميل التطبيق</a></div></header>
 <main>
 <section class="hero" id="welcome"><div><span class="tag">⭐ مغامرة المعرفة</span><h2>أهلاً يا بطل المعرفة!</h2><p>هيا نكتشف الحروف والكلمات والأرقام، ونتعلم آداب المسلم وأذكاره بطريقة ممتعة. كل إجابة صحيحة تقرّبك من نجمة جديدة!</p></div>
 <div class="mascots" aria-label="شخصيات كرتونية للأطفال"><img class="child-mascot mascot-boy mascot-click" src="./abdulhay.webp" alt="عبد الحي الطفل" role="button" tabindex="0" data-mascot="عبد الحي"><img class="child-mascot mascot-click" src="./aisha.webp" alt="عائشة الطفلة بالحجاب" role="button" tabindex="0" data-mascot="عائشة"><img class="mascot-image mascot-click" src="./rabbit.png" alt="صهيب الأرنب" role="button" tabindex="0" data-mascot="صهيب"><img class="mascot-image mascot-click" src="./cat.png" alt="عبدالمهيمن القط" role="button" tabindex="0" data-mascot="عبدالمهيمن">
@@ -577,5 +577,5 @@ button,a,[tabindex]{scroll-margin:90px}
  });
 })();
 </script>
-<script src="./character-rotation.js" defer></script>
+<script src="./theme-manager.js" defer></script><script src="./character-rotation.js" defer></script>
 </body></html>
