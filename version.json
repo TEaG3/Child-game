@@ -1,9 +1,9 @@
 {
-  "version": "1.2.12",
+  "version": "1.2.13",
   "releaseDate": "2026-12-06",
   "channel": "stable",
   "updateMode": "service-worker-prompt",
-  "cacheVersion": "little-muslim-v52",
+  "cacheVersion": "little-muslim-v53",
   "features": [
     "Qiraati Arabic letter lessons and interactive picture-word games",
     "Short vowels, long vowels and syllable-ordering activities",
@@ -14,7 +14,8 @@
     "Responsive UI refinements for phone, tablet, desktop and TV layouts",
     "دمج التسجيلات الصوتية لأسماء الحروف وأصواتها في قراءتي الجديدة مع النطق الآلي الاحتياطي",
     "أيقونة Android جديدة بصورة الكعبة المشرفة",
-    "Android offline bundle includes shared theme stylesheet and theme manager"
+    "تسجيلات صوتية فعلية لأسماء الحروف وأصواتها في صفحة مدينة الحروف وقراءتي الجديدة",
+    "تخزين ملفات التعلم الصوتية وصفحة الحروف للعمل دون اتصال بعد اكتمال التثبيت"
   ],
   "date": "2026-12-06"
 }
