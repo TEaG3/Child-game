@@ -1,0 +1,886 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "files": [
+    {
+      "path": "assets/audio/letters/names/alif.mp3",
+      "category": "letter_name",
+      "text": "أَلِف"
+    },
+    {
+      "path": "assets/audio/letters/sounds/alif.mp3",
+      "category": "letter_sound",
+      "text": "أَ"
+    },
+    {
+      "path": "assets/audio/words/alif-01.mp3",
+      "category": "word",
+      "text": "أرنب"
+    },
+    {
+      "path": "assets/audio/words/alif-02.mp3",
+      "category": "word",
+      "text": "أسد"
+    },
+    {
+      "path": "assets/audio/words/alif-03.mp3",
+      "category": "word",
+      "text": "ألوان"
+    },
+    {
+      "path": "assets/audio/letters/names/baa.mp3",
+      "category": "letter_name",
+      "text": "بَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/baa.mp3",
+      "category": "letter_sound",
+      "text": "بَ"
+    },
+    {
+      "path": "assets/audio/words/baa-01.mp3",
+      "category": "word",
+      "text": "بطة"
+    },
+    {
+      "path": "assets/audio/words/baa-02.mp3",
+      "category": "word",
+      "text": "باب"
+    },
+    {
+      "path": "assets/audio/words/baa-03.mp3",
+      "category": "word",
+      "text": "باص"
+    },
+    {
+      "path": "assets/audio/letters/names/taa.mp3",
+      "category": "letter_name",
+      "text": "تَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/taa.mp3",
+      "category": "letter_sound",
+      "text": "تَ"
+    },
+    {
+      "path": "assets/audio/words/taa-01.mp3",
+      "category": "word",
+      "text": "تفاحة"
+    },
+    {
+      "path": "assets/audio/words/taa-02.mp3",
+      "category": "word",
+      "text": "تمساح"
+    },
+    {
+      "path": "assets/audio/words/taa-03.mp3",
+      "category": "word",
+      "text": "تاج"
+    },
+    {
+      "path": "assets/audio/letters/names/thaa.mp3",
+      "category": "letter_name",
+      "text": "ثَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/thaa.mp3",
+      "category": "letter_sound",
+      "text": "ثَ"
+    },
+    {
+      "path": "assets/audio/words/thaa-01.mp3",
+      "category": "word",
+      "text": "ثعلب"
+    },
+    {
+      "path": "assets/audio/words/thaa-02.mp3",
+      "category": "word",
+      "text": "ثلج"
+    },
+    {
+      "path": "assets/audio/words/thaa-03.mp3",
+      "category": "word",
+      "text": "ثوم"
+    },
+    {
+      "path": "assets/audio/letters/names/jeem.mp3",
+      "category": "letter_name",
+      "text": "جِيم"
+    },
+    {
+      "path": "assets/audio/letters/sounds/jeem.mp3",
+      "category": "letter_sound",
+      "text": "جَ"
+    },
+    {
+      "path": "assets/audio/words/jeem-01.mp3",
+      "category": "word",
+      "text": "جمل"
+    },
+    {
+      "path": "assets/audio/words/jeem-02.mp3",
+      "category": "word",
+      "text": "جزر"
+    },
+    {
+      "path": "assets/audio/words/jeem-03.mp3",
+      "category": "word",
+      "text": "جرس"
+    },
+    {
+      "path": "assets/audio/letters/names/haa.mp3",
+      "category": "letter_name",
+      "text": "حَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/haa.mp3",
+      "category": "letter_sound",
+      "text": "حَ"
+    },
+    {
+      "path": "assets/audio/words/haa-01.mp3",
+      "category": "word",
+      "text": "حصان"
+    },
+    {
+      "path": "assets/audio/words/haa-02.mp3",
+      "category": "word",
+      "text": "حليب"
+    },
+    {
+      "path": "assets/audio/words/haa-03.mp3",
+      "category": "word",
+      "text": "حوت"
+    },
+    {
+      "path": "assets/audio/letters/names/khaa.mp3",
+      "category": "letter_name",
+      "text": "خَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/khaa.mp3",
+      "category": "letter_sound",
+      "text": "خَ"
+    },
+    {
+      "path": "assets/audio/words/khaa-01.mp3",
+      "category": "word",
+      "text": "خروف"
+    },
+    {
+      "path": "assets/audio/words/khaa-02.mp3",
+      "category": "word",
+      "text": "خبز"
+    },
+    {
+      "path": "assets/audio/words/khaa-03.mp3",
+      "category": "word",
+      "text": "خيمة"
+    },
+    {
+      "path": "assets/audio/letters/names/daal.mp3",
+      "category": "letter_name",
+      "text": "دَال"
+    },
+    {
+      "path": "assets/audio/letters/sounds/daal.mp3",
+      "category": "letter_sound",
+      "text": "دَ"
+    },
+    {
+      "path": "assets/audio/words/daal-01.mp3",
+      "category": "word",
+      "text": "ديك"
+    },
+    {
+      "path": "assets/audio/words/daal-02.mp3",
+      "category": "word",
+      "text": "دراجة"
+    },
+    {
+      "path": "assets/audio/words/daal-03.mp3",
+      "category": "word",
+      "text": "دب"
+    },
+    {
+      "path": "assets/audio/letters/names/thaal.mp3",
+      "category": "letter_name",
+      "text": "ذَال"
+    },
+    {
+      "path": "assets/audio/letters/sounds/thaal.mp3",
+      "category": "letter_sound",
+      "text": "ذَ"
+    },
+    {
+      "path": "assets/audio/words/thaal-01.mp3",
+      "category": "word",
+      "text": "ذئب"
+    },
+    {
+      "path": "assets/audio/words/thaal-02.mp3",
+      "category": "word",
+      "text": "ذرة"
+    },
+    {
+      "path": "assets/audio/words/thaal-03.mp3",
+      "category": "word",
+      "text": "ذهب"
+    },
+    {
+      "path": "assets/audio/letters/names/raa.mp3",
+      "category": "letter_name",
+      "text": "رَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/raa.mp3",
+      "category": "letter_sound",
+      "text": "رَ"
+    },
+    {
+      "path": "assets/audio/words/raa-01.mp3",
+      "category": "word",
+      "text": "رمان"
+    },
+    {
+      "path": "assets/audio/words/raa-02.mp3",
+      "category": "word",
+      "text": "ريشة"
+    },
+    {
+      "path": "assets/audio/words/raa-03.mp3",
+      "category": "word",
+      "text": "رجل"
+    },
+    {
+      "path": "assets/audio/letters/names/zay.mp3",
+      "category": "letter_name",
+      "text": "زَاي"
+    },
+    {
+      "path": "assets/audio/letters/sounds/zay.mp3",
+      "category": "letter_sound",
+      "text": "زَ"
+    },
+    {
+      "path": "assets/audio/words/zay-01.mp3",
+      "category": "word",
+      "text": "زرافة"
+    },
+    {
+      "path": "assets/audio/words/zay-02.mp3",
+      "category": "word",
+      "text": "زهرة"
+    },
+    {
+      "path": "assets/audio/words/zay-03.mp3",
+      "category": "word",
+      "text": "زيتون"
+    },
+    {
+      "path": "assets/audio/letters/names/seen.mp3",
+      "category": "letter_name",
+      "text": "سِين"
+    },
+    {
+      "path": "assets/audio/letters/sounds/seen.mp3",
+      "category": "letter_sound",
+      "text": "سَ"
+    },
+    {
+      "path": "assets/audio/words/seen-01.mp3",
+      "category": "word",
+      "text": "سمكة"
+    },
+    {
+      "path": "assets/audio/words/seen-02.mp3",
+      "category": "word",
+      "text": "سيارة"
+    },
+    {
+      "path": "assets/audio/words/seen-03.mp3",
+      "category": "word",
+      "text": "ساعة"
+    },
+    {
+      "path": "assets/audio/letters/names/sheen.mp3",
+      "category": "letter_name",
+      "text": "شِين"
+    },
+    {
+      "path": "assets/audio/letters/sounds/sheen.mp3",
+      "category": "letter_sound",
+      "text": "شَ"
+    },
+    {
+      "path": "assets/audio/words/sheen-01.mp3",
+      "category": "word",
+      "text": "شمس"
+    },
+    {
+      "path": "assets/audio/words/sheen-02.mp3",
+      "category": "word",
+      "text": "شجرة"
+    },
+    {
+      "path": "assets/audio/words/sheen-03.mp3",
+      "category": "word",
+      "text": "شمعة"
+    },
+    {
+      "path": "assets/audio/letters/names/saad.mp3",
+      "category": "letter_name",
+      "text": "صَاد"
+    },
+    {
+      "path": "assets/audio/letters/sounds/saad.mp3",
+      "category": "letter_sound",
+      "text": "صَ"
+    },
+    {
+      "path": "assets/audio/words/saad-01.mp3",
+      "category": "word",
+      "text": "صقر"
+    },
+    {
+      "path": "assets/audio/words/saad-02.mp3",
+      "category": "word",
+      "text": "صندوق"
+    },
+    {
+      "path": "assets/audio/words/saad-03.mp3",
+      "category": "word",
+      "text": "صابون"
+    },
+    {
+      "path": "assets/audio/letters/names/daad.mp3",
+      "category": "letter_name",
+      "text": "ضَاد"
+    },
+    {
+      "path": "assets/audio/letters/sounds/daad.mp3",
+      "category": "letter_sound",
+      "text": "ضَ"
+    },
+    {
+      "path": "assets/audio/words/daad-01.mp3",
+      "category": "word",
+      "text": "ضفدع"
+    },
+    {
+      "path": "assets/audio/words/daad-02.mp3",
+      "category": "word",
+      "text": "ضرس"
+    },
+    {
+      "path": "assets/audio/words/daad-03.mp3",
+      "category": "word",
+      "text": "ضوء"
+    },
+    {
+      "path": "assets/audio/letters/names/taa-emphatic.mp3",
+      "category": "letter_name",
+      "text": "طَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/taa-emphatic.mp3",
+      "category": "letter_sound",
+      "text": "طَ"
+    },
+    {
+      "path": "assets/audio/words/taa2-01.mp3",
+      "category": "word",
+      "text": "طائرة"
+    },
+    {
+      "path": "assets/audio/words/taa2-02.mp3",
+      "category": "word",
+      "text": "طاووس"
+    },
+    {
+      "path": "assets/audio/words/taa2-03.mp3",
+      "category": "word",
+      "text": "طماطم"
+    },
+    {
+      "path": "assets/audio/letters/names/zhaa.mp3",
+      "category": "letter_name",
+      "text": "ظَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/zhaa.mp3",
+      "category": "letter_sound",
+      "text": "ظَ"
+    },
+    {
+      "path": "assets/audio/words/zhaa-01.mp3",
+      "category": "word",
+      "text": "ظرف"
+    },
+    {
+      "path": "assets/audio/words/zhaa-02.mp3",
+      "category": "word",
+      "text": "ظل"
+    },
+    {
+      "path": "assets/audio/words/zhaa-03.mp3",
+      "category": "word",
+      "text": "ظبي"
+    },
+    {
+      "path": "assets/audio/letters/names/ayn.mp3",
+      "category": "letter_name",
+      "text": "عَيْن"
+    },
+    {
+      "path": "assets/audio/letters/sounds/ayn.mp3",
+      "category": "letter_sound",
+      "text": "عَ"
+    },
+    {
+      "path": "assets/audio/words/ayn-01.mp3",
+      "category": "word",
+      "text": "عصفور"
+    },
+    {
+      "path": "assets/audio/words/ayn-02.mp3",
+      "category": "word",
+      "text": "عنب"
+    },
+    {
+      "path": "assets/audio/words/ayn-03.mp3",
+      "category": "word",
+      "text": "عين"
+    },
+    {
+      "path": "assets/audio/letters/names/ghayn.mp3",
+      "category": "letter_name",
+      "text": "غَيْن"
+    },
+    {
+      "path": "assets/audio/letters/sounds/ghayn.mp3",
+      "category": "letter_sound",
+      "text": "غَ"
+    },
+    {
+      "path": "assets/audio/words/ghayn-01.mp3",
+      "category": "word",
+      "text": "غزالة"
+    },
+    {
+      "path": "assets/audio/words/ghayn-02.mp3",
+      "category": "word",
+      "text": "غسالة"
+    },
+    {
+      "path": "assets/audio/words/ghayn-03.mp3",
+      "category": "word",
+      "text": "غيوم"
+    },
+    {
+      "path": "assets/audio/letters/names/faa.mp3",
+      "category": "letter_name",
+      "text": "فَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/faa.mp3",
+      "category": "letter_sound",
+      "text": "فَ"
+    },
+    {
+      "path": "assets/audio/words/faa-01.mp3",
+      "category": "word",
+      "text": "فيل"
+    },
+    {
+      "path": "assets/audio/words/faa-02.mp3",
+      "category": "word",
+      "text": "فراشة"
+    },
+    {
+      "path": "assets/audio/words/faa-03.mp3",
+      "category": "word",
+      "text": "فراولة"
+    },
+    {
+      "path": "assets/audio/letters/names/qaaf.mp3",
+      "category": "letter_name",
+      "text": "قَاف"
+    },
+    {
+      "path": "assets/audio/letters/sounds/qaaf.mp3",
+      "category": "letter_sound",
+      "text": "قَ"
+    },
+    {
+      "path": "assets/audio/words/qaaf-01.mp3",
+      "category": "word",
+      "text": "قرد"
+    },
+    {
+      "path": "assets/audio/words/qaaf-02.mp3",
+      "category": "word",
+      "text": "قطار"
+    },
+    {
+      "path": "assets/audio/words/qaaf-03.mp3",
+      "category": "word",
+      "text": "قلم"
+    },
+    {
+      "path": "assets/audio/letters/names/kaaf.mp3",
+      "category": "letter_name",
+      "text": "كَاف"
+    },
+    {
+      "path": "assets/audio/letters/sounds/kaaf.mp3",
+      "category": "letter_sound",
+      "text": "كَ"
+    },
+    {
+      "path": "assets/audio/words/kaaf-01.mp3",
+      "category": "word",
+      "text": "كلب"
+    },
+    {
+      "path": "assets/audio/words/kaaf-02.mp3",
+      "category": "word",
+      "text": "كتاب"
+    },
+    {
+      "path": "assets/audio/words/kaaf-03.mp3",
+      "category": "word",
+      "text": "كرسي"
+    },
+    {
+      "path": "assets/audio/letters/names/laam.mp3",
+      "category": "letter_name",
+      "text": "لَام"
+    },
+    {
+      "path": "assets/audio/letters/sounds/laam.mp3",
+      "category": "letter_sound",
+      "text": "لَ"
+    },
+    {
+      "path": "assets/audio/words/laam-01.mp3",
+      "category": "word",
+      "text": "ليمون"
+    },
+    {
+      "path": "assets/audio/words/laam-02.mp3",
+      "category": "word",
+      "text": "لعبة"
+    },
+    {
+      "path": "assets/audio/words/laam-03.mp3",
+      "category": "word",
+      "text": "لسان"
+    },
+    {
+      "path": "assets/audio/letters/names/meem.mp3",
+      "category": "letter_name",
+      "text": "مِيم"
+    },
+    {
+      "path": "assets/audio/letters/sounds/meem.mp3",
+      "category": "letter_sound",
+      "text": "مَ"
+    },
+    {
+      "path": "assets/audio/words/meem-01.mp3",
+      "category": "word",
+      "text": "موز"
+    },
+    {
+      "path": "assets/audio/words/meem-02.mp3",
+      "category": "word",
+      "text": "مفتاح"
+    },
+    {
+      "path": "assets/audio/words/meem-03.mp3",
+      "category": "word",
+      "text": "مسجد"
+    },
+    {
+      "path": "assets/audio/letters/names/noon.mp3",
+      "category": "letter_name",
+      "text": "نُون"
+    },
+    {
+      "path": "assets/audio/letters/sounds/noon.mp3",
+      "category": "letter_sound",
+      "text": "نَ"
+    },
+    {
+      "path": "assets/audio/words/noon-01.mp3",
+      "category": "word",
+      "text": "نمر"
+    },
+    {
+      "path": "assets/audio/words/noon-02.mp3",
+      "category": "word",
+      "text": "نحلة"
+    },
+    {
+      "path": "assets/audio/words/noon-03.mp3",
+      "category": "word",
+      "text": "نجمة"
+    },
+    {
+      "path": "assets/audio/letters/names/haa-light.mp3",
+      "category": "letter_name",
+      "text": "هَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/haa-light.mp3",
+      "category": "letter_sound",
+      "text": "هَ"
+    },
+    {
+      "path": "assets/audio/words/haa2-01.mp3",
+      "category": "word",
+      "text": "هدهد"
+    },
+    {
+      "path": "assets/audio/words/haa2-02.mp3",
+      "category": "word",
+      "text": "هدية"
+    },
+    {
+      "path": "assets/audio/words/haa2-03.mp3",
+      "category": "word",
+      "text": "هلال"
+    },
+    {
+      "path": "assets/audio/letters/names/waaw.mp3",
+      "category": "letter_name",
+      "text": "وَاو"
+    },
+    {
+      "path": "assets/audio/letters/sounds/waaw.mp3",
+      "category": "letter_sound",
+      "text": "وَ"
+    },
+    {
+      "path": "assets/audio/words/waaw-01.mp3",
+      "category": "word",
+      "text": "وردة"
+    },
+    {
+      "path": "assets/audio/words/waaw-02.mp3",
+      "category": "word",
+      "text": "ولد"
+    },
+    {
+      "path": "assets/audio/words/waaw-03.mp3",
+      "category": "word",
+      "text": "وسادة"
+    },
+    {
+      "path": "assets/audio/letters/names/yaa.mp3",
+      "category": "letter_name",
+      "text": "يَاء"
+    },
+    {
+      "path": "assets/audio/letters/sounds/yaa.mp3",
+      "category": "letter_sound",
+      "text": "يَ"
+    },
+    {
+      "path": "assets/audio/words/yaa-01.mp3",
+      "category": "word",
+      "text": "يد"
+    },
+    {
+      "path": "assets/audio/words/yaa-02.mp3",
+      "category": "word",
+      "text": "يقطين"
+    },
+    {
+      "path": "assets/audio/words/yaa-03.mp3",
+      "category": "word",
+      "text": "يوسفي"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-01.mp3",
+      "category": "adhkar",
+      "text": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-02.mp3",
+      "category": "adhkar",
+      "text": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-03.mp3",
+      "category": "adhkar",
+      "text": "بِسْمِ اللَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-04.mp3",
+      "category": "adhkar",
+      "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-05.mp3",
+      "category": "adhkar",
+      "text": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-06.mp3",
+      "category": "adhkar",
+      "text": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-07.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-08.mp3",
+      "category": "adhkar",
+      "text": "غُفْرَانَكَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-09.mp3",
+      "category": "adhkar",
+      "text": "رَبِّ زِدْنِي عِلْمًا"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-10.mp3",
+      "category": "adhkar",
+      "text": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-11.mp3",
+      "category": "adhkar",
+      "text": "سُبْحَانَ اللَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-12.mp3",
+      "category": "adhkar",
+      "text": "الْحَمْدُ لِلَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-13.mp3",
+      "category": "adhkar",
+      "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-14.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-15.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-16.mp3",
+      "category": "adhkar",
+      "text": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-17.mp3",
+      "category": "adhkar",
+      "text": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-18.mp3",
+      "category": "adhkar",
+      "text": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-19.mp3",
+      "category": "adhkar",
+      "text": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-20.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ صَيِّبًا نَافِعًا"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-21.mp3",
+      "category": "adhkar",
+      "text": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-22.mp3",
+      "category": "adhkar",
+      "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-23.mp3",
+      "category": "adhkar",
+      "text": "مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-24.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-25.mp3",
+      "category": "adhkar",
+      "text": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-26.mp3",
+      "category": "adhkar",
+      "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-27.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-28.mp3",
+      "category": "adhkar",
+      "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-29.mp3",
+      "category": "adhkar",
+      "text": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-30.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ وَتَرْضَى"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-31.mp3",
+      "category": "adhkar",
+      "text": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-32.mp3",
+      "category": "adhkar",
+      "text": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-33.mp3",
+      "category": "adhkar",
+      "text": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-34.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-35.mp3",
+      "category": "adhkar",
+      "text": "لَا إِلَهَ إِلَّا اللَّهُ"
+    },
+    {
+      "path": "assets/audio/adhkar/adhkar-36.mp3",
+      "category": "adhkar",
+      "text": "اللَّهُ أَكْبَرُ"
+    }
+  ]
+}
